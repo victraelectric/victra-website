@@ -14,26 +14,48 @@ The other five options stay in `design-options/` for reference.
 
 The working build of Option 06. It's a static site with no build step and no dependencies, so any static host (Netlify, Cloudflare Pages, GitHub Pages) can serve the `site/` folder as is.
 
+It's four separate pages that share one header, footer, stylesheet and script:
+
+| Page | What's on it |
+|---|---|
+| `site/index.html` | Home: hero (kitchen photo, email + call buttons), compact six-item services list linking to the Services page, full-width "Recent work" photo slideshow, call-to-action |
+| `site/services.html` | Service plates in two groups, small jobs first (`#repairs`, `#outlets`, `#lighting`, `#renos`), then bigger work under `#bigger` (`#panel`, `#service-upgrade`, `#generator`, `#heat-pump`, `#commercial`, `#ev-charger`). One Homes / Businesses filter covers both. Wording sources: `research/small-jobs-language.md` |
+| `site/about.html` | About Nathan, photo placeholder, reviews placeholder |
+| `site/contact.html` | Phone, pre-filled email link, service area |
+
+Every page but Contact ends with a "Need a quote?" band. The nav marks the page you're on (`aria-current="page"`).
+
+**The header and footer are copied into each page** (there's no build step). If you change the nav, phone number or footer, change it in all four files.
+
 | File | What it does |
 |---|---|
-| `site/index.html` | The page |
-| `site/css/site.css` | The mockup's styles plus the interactive pieces (same spacing scale, radius and stripe rules) |
-| `site/js/site.js` | All behaviour. Without JS the page still reads correctly, the slider shows job 1, and the form falls back to `mailto:` |
+| `site/css/site.css` | The mockup's styles plus the interactive pieces and the multi-page layout (page title band, home cards, CTA band) |
+| `site/js/site.js` | All behaviour. Each feature only runs on a page that has it. Without JS the pages still read correctly and the gallery shows its first photo |
 | `site/img/` | Web copies at 800 and 1600 px, metadata stripped. Rebuild with `tools/resize-photos.ps1` |
 
 What's interactive:
-- **Mobile menu** with the licence number in it, plus a nav highlight for the section on screen
+- **Mobile menu** with the licence number in it
 - **Service filter** (All / Homes / Businesses)
-- **Before + after**: three jobs (service upgrade, panel, commercial), with a drag/arrow-key slider and a side-by-side view. Each job swaps in its own job notes.
-- **Job log** filter, and a full-screen photo viewer (arrow keys, swipe, Esc)
-- **Licence**: copy-number button and a link to the TSBC record
-- **Quote form**: inline validation (including a 10-digit phone check that tidies the number), a character count, photo previews with remove, drag-and-drop, a 5-photo / 10 MB limit, and a draft saved on the visitor's device until they send it
+- **Recent work gallery** (home): cross-fades every 5 s, dots to jump, pauses on hover; a blurred copy fills the frame behind portrait photos
+- **Quote**: email button (primary) and call button; the email opens the visitor's email app with name / phone / area / job fields filled in. The Work and Licence pages were removed 2026-10-25; the licence number lives in the header and footer, linked to the TSBC record.
+
+### Where we left off (2026-10-25)
+
+Copy rules agreed this session: anchor on service calls, repairs and renovations without ever calling them "small"; bigger jobs (panels, services) are listed but not pushed; email first, call second; no pricing, no hours; never say how many people work at Victra; licence number stays low-key (header + footer only); no copy that promotes the before/after photos. Wording research: `research/small-jobs-language.md`.
+
+Open items:
+- **Reviews.** The Google Business Profile is public but not yet verified; it has no reviews. Replace the About page "Reviews" placeholder with a plain link to the profile (need its Share link), and add a reviews widget once there are 3 to 5 reviews.
+- **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. Needs a vector of the mountain mark (ask Nathan for the original file, or redraw it as SVG). Not started.
+- **Mobile pass** (deliberately deferred; desktop first): the hero / quote-band email + call buttons stack on phones, and the header email button is wide on small screens.
+- **About page** still uses first person ("I run Victra Electric on my own"); the rest of the site now avoids saying it's one person. Decide whether About stays personal.
+- **Services page** small-job plates have no photos (no outlet, switch or fixture shots exist). Ask Nathan for a few from upcoming service calls.
+- **Unused images** from the deleted Work page are still in `site/img/` (ba-exterior-*, ba-*-before, log-* except log-meter-base, hero-panel). Keep for the gallery or delete.
+- **Website button** on the Google profile: make sure victraelectric.ca points somewhere sensible before the site launches.
 
 ### Before going live
 
-- **Form delivery.** Set `data-endpoint` on `<form id="quote">` to a form service that accepts multipart POST (Formspree, Basin, Netlify Forms) so requests and photos land in Nathan's inbox. Until then, the form opens the visitor's email app with the request filled in, and they attach photos there.
-- **Placeholders** still to fill: EV charger plate, photo of Nathan, Google reviews, service-area towns, insurance.
-- **Photo consent.** The service-upgrade house and the commercial service room are recognisable. The commercial "after" photo shows a street-number label on the disconnects. Get the owners' OK, or crop or blur those labels.
+- **Placeholders** still to fill: EV charger plate, photo of Nathan, Google reviews, service-area towns.
+- **Photo consent.** The commercial service room is recognisable, and its "after" photo (in the home page gallery) shows a street-number label on the disconnects. Get the owner's OK, or crop or blur the label.
 - The garage generator before/after pair is left out on purpose: the "before" shows a customer's street address on the old panel.
 
 ### Viewing locally

@@ -3,27 +3,6 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var ICON_ARROWS = '<svg viewBox="0 0 24 24" fill="none" stroke="#2aa7d8" stroke-width="2.5" stroke-linecap="square"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg>';
-  var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  /* ---------- Toast ---------- */
-  var toastEl = $('#toast'), toastT;
-  function toast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
-    clearTimeout(toastT);
-    toastT = setTimeout(function () { toastEl.hidden = true; }, 2600);
-  }
-
   /* ---------- Footer year ---------- */
   var yr = $('#yr');
   if (yr) yr.textContent = String(Math.max(2026, new Date().getFullYear()));
@@ -49,26 +28,6 @@
     window.matchMedia('(min-width:900px)').addEventListener('change', function (m) { if (m.matches) set(false); });
   })();
 
-  /* ---------- Scroll-spy: mark the nav link for the section in view ---------- */
-  (function () {
-    var links = $$('.nav a, .sheet nav a');
-    var ids = ['services', 'work', 'about', 'licence', 'contact'];
-    var secs = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    if (!('IntersectionObserver' in window) || !secs.length) return;
-    var visible = {};
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting; });
-      // later ids win, so #licence (inside #about) takes over once it reaches the band
-      var current = null;
-      ids.forEach(function (id) { if (visible[id]) current = id; });
-      links.forEach(function (a) {
-        if (a.getAttribute('href') === '#' + current) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    secs.forEach(function (s) { io.observe(s); });
-  })();
-
   /* ---------- Filters (services + job log) ---------- */
   function filterGroup(toolbar, items, noun) {
     var btns = $$('button', toolbar), count = $('.count', toolbar);
@@ -76,7 +35,7 @@
       var shown = 0, total = 0;
       items.forEach(function (el) {
         var cats = (el.getAttribute('data-cat') || '').split(' ');
-        var countable = !el.classList.contains('keyplate') && !el.classList.contains('ph-plate');
+        var countable = !el.classList.contains('ph-plate');
         var on = val === 'all' || cats.indexOf(val) !== -1;
         el.classList.toggle('is-out', !on);
         if (countable) { total++; if (on) shown++; }
@@ -88,217 +47,33 @@
     apply('all');
     return apply;
   }
-  var svcBar = $('[data-filter="svc"]'), logBar = $('[data-filter="log"]');
-  if (svcBar) filterGroup(svcBar, $$('#svc-list > .svc'), 'services');
-  if (logBar) filterGroup(logBar, $$('#log > *'), 'photos');
+  var svcBar = $('[data-filter="svc"]');
+  if (svcBar) filterGroup(svcBar, $$('#services .svc-list > .svc'), 'services');
 
-  /* ---------- Before / after ---------- */
-  var JOBS = {
-    exterior: {
-      tab: 'tab-exterior', view: 'slider', land: false,
-      before: { src: 'img/ba-exterior-before-1600.jpg', date: '2026‑10‑02', alt: 'Before: the same corner of the house with old cables stapled along the wall and no mast or meter base.' },
-      after: { src: 'img/ba-exterior-after-1600.jpg', date: '2026‑10‑05', alt: 'After: a new service mast in metal conduit runs down the wall to a new meter base with the meter installed.' },
-      range: '2–5 OCT 2026',
-      notes: [
-        ['2026‑10‑02', 'Before. No mast; old cables run along the stucco.'],
-        ['2026‑10‑05', 'New meter base mounted and wired before the meter goes in.'],
-        ['2026‑10‑05', 'New mast in metal conduit, strapped to the corner. Meter in.']
-      ],
-      spec: [['Job', 'Service upgrade'], ['Scope', 'Mast · meter base · meter']]
-    },
-    panel: {
-      tab: 'tab-panel', view: 'split', land: false,
-      before: { src: 'img/ba-panel-before-1600.jpg', date: '2026‑10‑05', alt: 'Before: an old panel with the cover off, mixed breakers and old cloth-insulated conductors crowding the bottom of the box.' },
-      after: { src: 'img/ba-panel-after-1600.jpg', date: '2026‑10‑05', alt: 'After: a new panel set into the wall with the cover off, breakers installed and conductors neatly routed in.' },
-      range: '5 OCT 2026',
-      notes: [
-        ['08:41', 'Before. Old panel, mixed breakers, conductors crowding the bottom of the box.'],
-        ['11:34', 'New panel in. Service conductors dressed to the main, ground run to the lug.'],
-        ['13:19', 'Breakers in, every conductor routed and landed. Cover off for the last check.']
-      ],
-      spec: [['Job', 'Panel replacement'], ['Scope', 'Panel · breakers · directory'], ['Time', 'One day']]
-    },
-    commercial: {
-      tab: 'tab-commercial', view: 'split', land: true,
-      before: { src: 'img/ba-commercial-before-1600.jpg', date: '2026‑04‑15', alt: 'Before: a commercial service room with older fused disconnects, meters and a rusted panel on a plywood backboard.' },
-      after: { src: 'img/ba-commercial-after-1600.jpg', date: '2026‑04‑22', alt: 'After: the same service room with a new panel set into the wall on the left and a new disconnect added beside the existing gear.' },
-      range: '15–22 APR 2026',
-      notes: [
-        ['2026‑04‑15', 'Before. Meters, fused disconnects and an old panel, with no room for more.'],
-        ['2026‑04‑22', 'Wall opened on the left. New panel set in, wired and tagged.'],
-        ['2026‑04‑22', 'New disconnect for the new panel beside the existing gear, which stays in service.']
-      ],
-      spec: [['Job', 'Light commercial service'], ['Scope', 'Panel · disconnect · labelling']]
-    }
-  };
 
+  // Home: recent work slideshow. Advances every 5 s, pauses on hover/focus or a hidden tab; dots jump to a photo. It only cross-fades, so it still runs with reduced motion on.
   (function () {
-    var stage = $('#ba-stage'), notes = $('#ba-notes'), panel = $('#ba-panel');
-    var tabs = $$('#ba-jobs [role=tab]'), viewBtns = $$('#ba-view button');
-    if (!stage || !notes || !tabs.length) return;
-    var state = { job: 'exterior', view: 'slider', pos: 50 };
-
-    function sliderHTML(j) {
-      return '<div class="compare' + (j.land ? ' land' : '') + '" id="compare" style="--pos:' + state.pos + '%">' +
-        '<img class="after" src="' + j.after.src + '" alt="' + esc(j.after.alt) + '">' +
-        '<img class="before" src="' + j.before.src + '" alt="' + esc(j.before.alt) + '">' +
-        '<span class="divider" aria-hidden="true"></span>' +
-        '<span class="knob" aria-hidden="true">' + ICON_ARROWS + '</span>' +
-        '<span class="lab l" aria-hidden="true">BEFORE<span class="d"> · ' + j.before.date + '</span></span>' +
-        '<span class="lab r" aria-hidden="true">AFTER<span class="d"> · ' + j.after.date + '</span></span>' +
-        '<label class="sr-only" for="ba-range">Compare before and after. Lower values show more of the before photo.</label>' +
-        '<input id="ba-range" type="range" min="0" max="100" step="1" value="' + state.pos + '">' +
-        '</div><p class="ba-hint">Left: before. Right: after.</p>';
-    }
-    function splitHTML(j) {
-      return '<div class="split' + (j.land ? ' land' : '') + '">' +
-        '<figure><img src="' + j.before.src + '" alt="' + esc(j.before.alt) + '"><figcaption class="lab">BEFORE · ' + j.before.date + '</figcaption></figure>' +
-        '<figure><img src="' + j.after.src + '" alt="' + esc(j.after.alt) + '"><figcaption class="lab">AFTER · ' + j.after.date + '</figcaption></figure>' +
-        '</div>';
-    }
-    function notesHTML(j) {
-      return '<div class="plate-head"><h3>Job notes</h3><span class="cls">' + j.range + '</span></div><ol>' +
-        j.notes.map(function (n) { return '<li><span><span class="when">' + n[0] + '</span>' + esc(n[1]) + '</span></li>'; }).join('') +
-        '</ol><dl class="spec">' +
-        j.spec.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + esc(s[1]).replace(/ · /g, ' <span class="arrow">·</span> ') + '</dd></div>'; }).join('') +
-        '</dl>';
-    }
-    function wireSlider() {
-      var box = $('#compare'), r = $('#ba-range');
-      if (!box || !r) return;
-      function set() {
-        state.pos = +r.value;
-        box.style.setProperty('--pos', r.value + '%');
-        r.setAttribute('aria-valuetext', r.value + '% before photo shown');
-      }
-      r.addEventListener('input', set);
-      set();
-    }
-    function render(animate) {
-      var j = JOBS[state.job];
-      stage.innerHTML = state.view === 'slider' ? sliderHTML(j) : splitHTML(j);
-      notes.innerHTML = notesHTML(j);
-      if (state.view === 'slider') wireSlider();
-      tabs.forEach(function (t) {
-        var on = t.getAttribute('data-job') === state.job;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-      });
-      panel.setAttribute('aria-labelledby', j.tab);
-      viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === state.view)); });
-      if (animate && !reduceMotion) {
-        stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
-      }
-    }
-    function pickJob(key, focus) {
-      state.job = key; state.view = JOBS[key].view; state.pos = 50;
-      render(true);
-      if (focus) $('#' + JOBS[key].tab).focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { pickJob(t.getAttribute('data-job')); });
-      t.addEventListener('keydown', function (e) {
-        var n = null;
-        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') n = 0;
-        else if (e.key === 'End') n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); pickJob(tabs[n].getAttribute('data-job'), true); }
-      });
+    var box = $('[data-slides]'); if (!box) return;
+    var slides = $$('.slide', box), dotsWrap = $('.dots', box), i = 0, t = null;
+    // A blurred copy of each photo fills the frame behind it, so portrait shots sit centred without empty bars.
+    slides.forEach(function (s) { var im = $('img', s), bg = im.cloneNode(); bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); s.insertBefore(bg, im); });
+    var dots = slides.map(function (s, n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (n + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { show(n); restart(); });
+      dotsWrap.appendChild(b); return b;
     });
-    viewBtns.forEach(function (b) {
-      b.addEventListener('click', function () { state.view = b.getAttribute('data-view'); render(true); });
-    });
-    render(false);
-  })();
-
-  /* ---------- Lightbox (job log) ---------- */
-  (function () {
-    var dlg = $('#lightbox');
-    if (!dlg || typeof dlg.showModal !== 'function') {
-      // No <dialog> support: open the full-size file instead.
-      $$('#log .ph').forEach(function (b) { b.addEventListener('click', function () { location.href = b.getAttribute('data-full'); }); });
-      return;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
     }
-    var img = $('#lb-img'), cap = $('#lb-cap'), cnt = $('#lb-count');
-    var list = [], idx = 0, opener = null;
-
-    function visibleItems() {
-      return $$('#log figure').filter(function (f) { return !f.classList.contains('is-out'); });
-    }
-    function show(i) {
-      idx = (i + list.length) % list.length;
-      var f = list[idx], b = $('.ph', f), thumb = $('img', b), fc = $('figcaption', f);
-      img.src = b.getAttribute('data-full');
-      img.alt = thumb.alt;
-      cap.innerHTML = '<p>' + fc.innerHTML + '</p>';
-      cnt.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
-      // warm the neighbours
-      [idx + 1, idx - 1].forEach(function (k) {
-        var n = list[(k + list.length) % list.length];
-        if (n) (new Image()).src = $('.ph', n).getAttribute('data-full');
-      });
-    }
-    function open(fig) {
-      list = visibleItems();
-      opener = document.activeElement;
-      show(list.indexOf(fig));
-      dlg.showModal();
-      document.body.classList.add('menu-open');
-      $('#lb-close').focus();
-    }
-    function close() { dlg.close(); }
-    dlg.addEventListener('close', function () {
-      document.body.classList.remove('menu-open');
-      img.removeAttribute('src');
-      if (opener) opener.focus();
-    });
-    $$('#log .ph').forEach(function (b) {
-      b.addEventListener('click', function () { open(b.closest('figure')); });
-    });
-    $('#lb-close').addEventListener('click', close);
-    $('#lb-prev').addEventListener('click', function () { show(idx - 1); });
-    $('#lb-next').addEventListener('click', function () { show(idx + 1); });
-    dlg.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
-    });
-    // click on the dark area around the photo closes
-    $('#lb-stage').addEventListener('click', function (e) { if (e.target.id === 'lb-stage') close(); });
-    // swipe
-    var x0 = null, y0 = null;
-    $('#lb-stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    $('#lb-stage').addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
-      x0 = null;
-    }, { passive: true });
-  })();
-
-  /* ---------- Copy licence number ---------- */
-  (function () {
-    var b = $('#copy-lic');
-    if (!b) return;
-    var label = $('span', b);
-    b.addEventListener('click', function () {
-      var text = b.getAttribute('data-copy');
-      function done() {
-        b.classList.add('done'); label.textContent = 'Copied';
-        toast(text + ' copied');
-        setTimeout(function () { b.classList.remove('done'); label.textContent = 'Copy number'; }, 2000);
-      }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-      } else fallback();
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { toast('Licence number: ' + text); }
-        ta.remove();
-      }
-    });
+    function stop() { clearInterval(t); t = null; }
+    function restart() { stop(); t = setInterval(function () { show(i + 1); }, 5000); }
+    box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', restart);
+    box.addEventListener('focusin', stop); box.addEventListener('focusout', restart);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else restart(); });
+    show(0); restart();
   })();
 
 })();
