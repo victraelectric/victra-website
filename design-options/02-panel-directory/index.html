@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victra Electric Ltd. | Electrician, Victoria BC</title>
+<meta name="description" content="Victra Electric Ltd., Victoria, BC. Panel replacements, service upgrades, generator transfer panels, heat pump wiring and lighting. Technical Safety BC licence LIC-00215210.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ------------------------------------------------------------------
+   Design rules, written once.
+   Colour: navy ink for labels and text, light panel-grey ground,
+           cyan only as an indicator (status dots, focus ring).
+   Space:  4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 px. Nothing else.
+   Radius: 2 px everywhere.
+   Rules:  1 px hairline (#c3cbd1) or 2 px ink "bus" line.
+   Type:   Archivo (text + headline), IBM Plex Mono (labels, numbers).
+   ------------------------------------------------------------------ */
+:root{
+  --ink:#1d2b3a;
+  --slate:#3b5366;
+  --paper:#f2f4f4;
+  --panel:#e4e8ea;
+  --card:#ffffff;
+  --rule:#c3cbd1;
+  --cyan:#2aa7d8;
+  --error:#a3231a;
+
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px; --s7:64px; --s8:96px;
+  --r:2px;
+  --gutter:16px;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans:"Archivo", "Helvetica Neue", system-ui, sans-serif;
+}
+@media (min-width:768px){ :root{ --gutter:32px; } }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth; } }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:400 16px/24px var(--sans);
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1, "lnum" 1;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:72px; /* room for the mobile call bar */
+}
+@media (min-width:768px){ body{ padding-bottom:0; } }
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+p{ margin:0; }
+h1,h2,h3{ margin:0; }
+
+:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:3px;
+  box-shadow:0 0 0 3px var(--cyan);
+}
+.on-ink :focus-visible{ outline-color:#fff; }
+
+.skip{ position:absolute; left:var(--s3); top:-60px; background:var(--ink); color:#fff; padding:var(--s2) var(--s3); z-index:100; border-radius:var(--r); }
+.skip:focus{ top:var(--s2); }
+
+.wrap{ max-width:1200px; margin:0 auto; padding:0 var(--gutter); }
+.grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:var(--s3); }
+.grid > *{ grid-column:1 / -1; }
+@media (min-width:960px){
+  .grid{ grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--s4); }
+}
+
+.mono{ font-family:var(--mono); }
+.nowrap{ white-space:nowrap; }
+.visually-hidden{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* ---------- Status dots: the only place cyan appears as a fill ---------- */
+.dot{ display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:inset 0 0 0 1px rgba(29,43,58,.25); flex:none; vertical-align:middle; }
+.dot.hollow{ background:transparent; box-shadow:inset 0 0 0 2px var(--slate); }
+
+/* ---------- Header ---------- */
+.site-header{ background:var(--card); border-bottom:1px solid var(--rule); }
+.header-row{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4); min-height:72px; }
+@media (min-width:960px){ .header-row{ min-height:96px; } }
+
+/* The logo PNG has a wide white margin; crop to the artwork, don't redraw it. */
+.brand{ --s:.34; display:block; flex:none; width:calc(218px * var(--s)); height:calc(180px * var(--s)); overflow:hidden; border-radius:var(--r); }
+.brand img{ width:calc(384px * var(--s)); height:calc(256px * var(--s)); max-width:none; margin:calc(-32px * var(--s)) 0 0 calc(-84px * var(--s)); }
+@media (min-width:960px){ .brand{ --s:.44; } }
+
+.topnav{ display:none; }
+@media (min-width:960px){
+  .topnav{ display:block; margin-left:auto; }
+  .topnav ul{ display:flex; gap:var(--s4); list-style:none; margin:0; padding:0; }
+  .topnav a{ display:flex; align-items:center; gap:var(--s2); text-decoration:none; font-weight:500; padding:var(--s2) 0; }
+  .topnav a:hover .lbl{ text-decoration:underline; text-underline-offset:4px; }
+  .topnav .n{ font:500 12px/16px var(--mono); width:24px; height:24px; display:grid; place-items:center; border:1px solid var(--ink); border-radius:var(--r); }
+}
+
+.header-phone{ display:flex; flex-direction:column; align-items:flex-end; text-decoration:none; line-height:1; }
+.header-phone .lbl{ font:500 11px/16px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--slate); }
+.header-phone .num{ font:700 18px/24px var(--sans); font-stretch:88%; white-space:nowrap; }
+@media (min-width:960px){
+  .header-phone{ padding-left:var(--s4); border-left:1px solid var(--rule); }
+  .header-phone .num{ font-size:24px; line-height:32px; }
+}
+.header-phone:hover .num{ text-decoration:underline; text-underline-offset:4px; }
+
+/* ---------- Engraved plate (section headers) ---------- */
+.sec-head{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); margin-bottom:var(--s5); }
+.sec-head .rule{ flex:1 1 48px; height:2px; background:var(--ink); }
+.sec-head .sec-note{ flex-basis:100%; font:400 13px/16px var(--mono); color:var(--slate); display:flex; flex-wrap:wrap; gap:var(--s2) var(--s3); align-items:center; }
+@media (min-width:768px){ .sec-head .sec-note{ flex-basis:auto; } }
+.plate{
+  display:inline-flex; align-items:stretch;
+  background:var(--ink); color:#fff;
+  font:500 15px/24px var(--mono); letter-spacing:.14em; text-transform:uppercase;
+  border-radius:var(--r);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.plate .pos{ padding:var(--s2) 12px; border-right:1px solid rgba(255,255,255,.28); letter-spacing:0; }
+.plate .name{ padding:var(--s2) var(--s3); }
+@media (min-width:768px){ .plate{ font-size:17px; } }
+
+.lede{ font:400 20px/32px var(--sans); color:var(--slate); max-width:40em; }
+
+.section{ padding:var(--s7) 0; border-top:1px solid var(--rule); }
+@media (min-width:960px){ .section{ padding:var(--s8) 0; } }
+.section.white{ background:var(--card); }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--s2);
+  min-height:48px; padding:12px var(--s4);
+  font:600 16px/24px var(--sans); text-decoration:none;
+  border:2px solid var(--ink); border-radius:var(--r); cursor:pointer;
+}
+.btn-primary{ background:var(--ink); color:#fff; }
+.btn-primary:hover{ background:#2c4054; border-color:#2c4054; }
+.btn-quiet{ background:transparent; color:var(--ink); }
+.btn-quiet:hover{ background:var(--panel); }
+
+/* ---------- Hero ---------- */
+.hero{ padding:var(--s6) 0 var(--s7); }
+@media (min-width:960px){ .hero{ padding:var(--s7) 0 var(--s8); } }
+.hero h1{
+  font:750 36px/40px var(--sans); font-stretch:82%;
+  letter-spacing:-.01em; max-width:14em;
+}
+@media (min-width:600px){ .hero h1{ font-size:48px; line-height:52px; } }
+@media (min-width:1100px){ .hero h1{ font-size:58px; line-height:64px; } }
+.hero .lede{ margin-top:var(--s4); }
+.hero .actions{ display:flex; flex-wrap:wrap; gap:var(--s3); margin-top:var(--s5); }
+.hero-photo{ margin:var(--s6) 0 0; }
+@media (min-width:960px){
+  .hero-copy{ grid-column:1 / 8; }
+  .hero-photo{ grid-column:8 / 13; margin-top:0; }
+}
+
+/* Photos + job-note captions */
+.photo{ width:100%; height:auto; object-fit:cover; border-radius:var(--r); background:var(--panel); }
+.ar-3x4{ aspect-ratio:3/4; }
+.ar-4x5{ aspect-ratio:4/5; }
+.ar-4x3{ aspect-ratio:4/3; }
+.note{ margin-top:12px; padding-top:var(--s2); border-top:1px solid var(--ink); font-size:15px; line-height:24px; }
+.note .ref{ display:block; font:500 12px/16px var(--mono); color:var(--slate); margin-bottom:var(--s1); letter-spacing:.02em; }
+
+/* ---------- Directory (page index, laid out like a panel door card) ---------- */
+.directory{ margin-top:var(--s6); background:var(--card); border:1px solid var(--ink); border-radius:var(--r); }
+.dir-head{
+  display:flex; justify-content:space-between; align-items:center; gap:var(--s3);
+  background:var(--ink); color:#fff; padding:var(--s2) var(--s3);
+  font:500 13px/16px var(--mono); letter-spacing:.14em; text-transform:uppercase;
+}
+.dir-head span:last-child{ letter-spacing:.04em; text-transform:none; color:#c9d3dc; }
+.dir-grid{ display:grid; grid-template-columns:1fr 1fr; list-style:none; margin:0; padding:0; }
+.dir-grid li{ border-bottom:1px solid var(--rule); }
+.dir-grid li:nth-last-child(-n+2){ border-bottom:0; }
+.dir-grid li:nth-child(odd){ border-right:2px solid var(--ink); }
+.dir-grid a{
+  display:grid; column-gap:12px; align-items:center;
+  min-height:64px; padding:var(--s2) 12px; text-decoration:none;
+}
+.dir-grid li:nth-child(odd) a{ grid-template-columns:1fr 32px; grid-template-areas:"lbl pos" "nt pos"; text-align:right; }
+.dir-grid li:nth-child(even) a{ grid-template-columns:32px 1fr; grid-template-areas:"pos lbl" "pos nt"; }
+.dir-grid .pos{ grid-area:pos; width:32px; height:32px; display:grid; place-items:center; border:1px solid var(--ink); border-radius:var(--r); font:500 15px/1 var(--mono); }
+.dir-grid .lbl{ grid-area:lbl; font-weight:600; line-height:20px; }
+.dir-grid .nt{ grid-area:nt; font-size:13px; line-height:16px; color:var(--slate); }
+.dir-grid a:hover{ background:var(--paper); }
+.dir-grid a:hover .pos{ background:var(--ink); color:#fff; }
+.dir-grid a:focus-visible{ outline-offset:-3px; box-shadow:inset 0 0 0 3px var(--cyan); }
+
+/* ---------- Licence strip under hero ---------- */
+.licence-strip{ background:var(--panel); border-top:1px solid var(--rule); }
+.licence-strip .inner{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3) var(--s4); padding-top:var(--s3); padding-bottom:var(--s3); }
+.nameplate{ display:inline-flex; align-items:stretch; border:2px solid var(--ink); border-radius:var(--r); background:var(--card); text-decoration:none; }
+.nameplate .np-k{ background:var(--ink); color:#fff; font:500 11px/16px var(--mono); letter-spacing:.14em; text-transform:uppercase; padding:var(--s2) 12px; display:flex; align-items:center; }
+.nameplate .np-v{ font:600 18px/24px var(--mono); letter-spacing:.06em; padding:var(--s2) 12px; }
+.licence-strip .facts{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2) var(--s4); font-size:15px; }
+.licence-strip .facts span{ display:inline-flex; align-items:center; gap:var(--s2); }
+.licence-strip a.check{ font-weight:600; text-underline-offset:4px; }
+
+/* ---------- Services: circuit directory ---------- */
+.circuits{ list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); background:var(--card); }
+.circuit{ display:grid; grid-template-columns:48px 1fr; column-gap:var(--s3); padding:var(--s4) var(--s3); border-bottom:1px solid var(--rule); }
+.circuit:last-child{ border-bottom:0; }
+.circuit .pos{ width:48px; height:48px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:var(--r); font:500 20px/1 var(--mono); }
+.circuit h3{ font:650 19px/24px var(--sans); font-stretch:92%; padding-top:var(--s1); }
+.circuit p{ margin-top:var(--s2); color:var(--slate); max-width:34em; }
+.circuit .status{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s2); margin-top:12px; font:400 13px/16px var(--mono); color:var(--slate); }
+.circuit .status a{ color:var(--ink); text-underline-offset:3px; }
+.circuit.placeholder .body{ border:1px dashed var(--slate); border-radius:var(--r); padding:var(--s2) 12px 12px; margin:calc(-1 * var(--s2)) 0; }
+.circuit.spare h3{ color:var(--slate); font-weight:500; }
+.circuit.spare .pos{ border-style:dashed; color:var(--slate); }
+@media (min-width:768px){
+  .circuits{ display:grid; grid-template-columns:1fr 1fr; }
+  .circuit:nth-last-child(2){ border-bottom:0; }
+  /* Odd positions sit on the left with their number against the centre bus, as on a panel card. */
+  .circuit:nth-child(odd){ grid-template-columns:1fr 48px; border-right:2px solid var(--ink); text-align:right; }
+  .circuit:nth-child(odd) .pos{ grid-column:2; grid-row:1; }
+  .circuit:nth-child(odd) .body{ grid-column:1; grid-row:1; }
+  .circuit:nth-child(odd) p{ margin-left:auto; }
+  .circuit:nth-child(odd) .status{ justify-content:flex-end; }
+  .circuit{ padding:var(--s4); }
+}
+
+/* ---------- Before / after ---------- */
+.ba{ --pos:50%; position:relative; aspect-ratio:3/4; overflow:hidden; border:1px solid var(--ink); border-radius:var(--r); background:var(--panel); touch-action:pan-y; }
+.ba img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ba .after{ clip-path:inset(0 0 0 var(--pos)); }
+.ba .handle{ position:absolute; top:0; bottom:0; left:var(--pos); width:2px; margin-left:-1px; background:#fff; box-shadow:0 0 0 1px rgba(29,43,58,.6); pointer-events:none; }
+.ba .handle::after{
+  content:""; position:absolute; top:50%; left:50%; width:40px; height:40px; margin:-20px 0 0 -20px;
+  background:var(--ink) linear-gradient(90deg, transparent 14px, #fff 14px, #fff 16px, transparent 16px, transparent 19px, #fff 19px, #fff 21px, transparent 21px, transparent 24px, #fff 24px, #fff 26px, transparent 26px) center / 40px 16px no-repeat;
+  border:2px solid #fff; border-radius:var(--r);
+}
+.ba input[type=range]{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; -webkit-appearance:none; appearance:none; }
+.ba:has(input:focus-visible){ outline:2px solid var(--ink); outline-offset:3px; box-shadow:0 0 0 3px var(--cyan); }
+.ba .tag{ position:absolute; top:12px; z-index:1; background:var(--ink); color:#fff; font:500 12px/16px var(--mono); letter-spacing:.12em; text-transform:uppercase; padding:var(--s1) var(--s2); border-radius:var(--r); pointer-events:none; }
+.ba .tag.l{ left:12px; } .ba .tag.r{ right:12px; }
+.ba-sheet{ margin-top:var(--s5); }
+@media (min-width:960px){
+  .ba-wrap{ grid-column:1 / 6; }
+  .ba-sheet{ grid-column:7 / 13; margin-top:0; align-self:center; }
+}
+.spec{ margin:0; border-top:2px solid var(--ink); }
+.spec > div{ display:grid; grid-template-columns:112px 1fr; gap:var(--s3); padding:12px 0; border-bottom:1px solid var(--rule); }
+.spec dt{ font:400 13px/24px var(--mono); color:var(--slate); }
+.spec dd{ margin:0; }
+.ba-sheet .lede{ margin-bottom:var(--s5); }
+.hint{ margin-top:var(--s3); font:400 13px/16px var(--mono); color:var(--slate); }
+
+/* ---------- Work plates ---------- */
+.plates{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s5) var(--s3); list-style:none; margin:0; padding:0; }
+@media (min-width:768px){ .plates{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s6) var(--s4); } }
+.plates figure{ margin:0; }
+@media (max-width:599px){ .plates .note{ font-size:14px; line-height:20px; } }
+
+/* ---------- About ---------- */
+.about-text p + p{ margin-top:var(--s3); }
+.about-text p{ font-size:18px; line-height:28px; max-width:34em; }
+.signoff{ display:flex; align-items:center; gap:var(--s3); margin-top:var(--s5); padding-top:var(--s4); border-top:1px solid var(--rule); }
+.signoff strong{ display:block; }
+.signoff span{ color:var(--slate); font-size:15px; }
+.placeholder-box{
+  border:2px dashed var(--slate); border-radius:var(--r); color:var(--slate);
+  display:grid; place-items:center; text-align:center; padding:var(--s3);
+  font:400 13px/16px var(--mono); background:repeating-linear-gradient(135deg, transparent 0 8px, rgba(59,83,102,.05) 8px 16px);
+}
+.portrait-ph{ width:96px; height:96px; flex:none; padding:var(--s2); font-size:11px; line-height:14px; }
+.about-photo{ margin:var(--s6) 0 0; }
+@media (min-width:960px){
+  .about-text{ grid-column:1 / 7; }
+  .about-photo{ grid-column:7 / 13; margin-top:0; }
+}
+
+/* ---------- Licence nameplate ---------- */
+.lic-plate{
+  position:relative; color:#fff; border-radius:var(--r); padding:var(--s6) var(--s5);
+  background:
+    radial-gradient(circle at 16px 16px, #0d1620 3px, #3d5063 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 16px) 16px, #0d1620 3px, #3d5063 3.5px, transparent 4.5px),
+    radial-gradient(circle at 16px calc(100% - 16px), #0d1620 3px, #3d5063 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 16px) calc(100% - 16px), #0d1620 3px, #3d5063 3.5px, transparent 4.5px),
+    var(--ink);
+}
+.lic-plate::before{ content:""; position:absolute; inset:var(--s3); border:1px solid rgba(255,255,255,.22); border-radius:var(--r); pointer-events:none; }
+@media (min-width:768px){ .lic-plate{ padding:var(--s7) var(--s6); } .lic-plate::before{ inset:var(--s5); } }
+.lic-plate > *{ position:relative; }
+.np-type{ font:500 12px/16px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:#c9d3dc; }
+.np-number{ font:600 32px/40px var(--mono); letter-spacing:.06em; margin-top:var(--s2); }
+@media (min-width:600px){ .np-number{ font-size:48px; line-height:56px; } }
+.np-data{ display:grid; grid-template-columns:1fr; gap:0; margin:var(--s4) 0 0; border-top:1px solid rgba(255,255,255,.28); }
+.np-data > div{ display:grid; grid-template-columns:112px 1fr; gap:var(--s3); padding:12px 0; border-bottom:1px solid rgba(255,255,255,.18); }
+.np-data dt{ font:400 12px/24px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#c9d3dc; }
+.np-data dd{ margin:0; display:flex; align-items:center; gap:var(--s2); }
+.lic-plate .btn{ margin-top:var(--s5); border-color:#fff; color:#fff; background:transparent; }
+.lic-plate .btn:hover{ background:#fff; color:var(--ink); }
+.lic-notes{ margin-top:var(--s5); }
+.lic-notes dl{ margin:0; border-top:2px solid var(--ink); }
+.lic-notes dl > div{ padding:var(--s3) 0; border-bottom:1px solid var(--rule); }
+.lic-notes dt{ font-weight:650; }
+.lic-notes dd{ margin:var(--s1) 0 0; color:var(--slate); }
+.lic-notes .placeholder-box{ margin-top:var(--s4); min-height:96px; }
+@media (min-width:960px){
+  .lic-plate{ grid-column:1 / 8; }
+  .lic-notes{ grid-column:9 / 13; margin-top:0; align-self:center; }
+}
+
+/* ---------- Reviews + service area (positions 6 and 7, side by side) ---------- */
+.pair{ display:grid; gap:var(--s7); }
+@media (min-width:960px){ .pair{ grid-template-columns:1fr 1fr; gap:var(--s4); } }
+.pair .placeholder-box{ min-height:240px; font-size:14px; line-height:20px; }
+.towns{ list-style:none; margin:var(--s3) 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; width:100%; text-align:left; border-top:1px solid var(--rule); }
+.towns li{ padding:var(--s2) 0; border-bottom:1px solid var(--rule); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:24px; }
+.towns li:nth-child(odd){ padding-right:var(--s3); }
+.ph-label{ display:block; font:500 12px/16px var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+
+/* ---------- Contact ---------- */
+.contact-info .big{ display:block; font:700 32px/40px var(--sans); font-stretch:84%; text-decoration:none; white-space:nowrap; }
+@media (min-width:600px){ .contact-info .big{ font-size:40px; line-height:48px; } }
+.contact-info .big:hover{ text-decoration:underline; text-underline-offset:6px; }
+.contact-info dl{ margin:var(--s5) 0 0; border-top:2px solid var(--ink); }
+.contact-info dl > div{ padding:12px 0; border-bottom:1px solid var(--rule); }
+.contact-info dt{ font:400 13px/16px var(--mono); color:var(--slate); }
+.contact-info dd{ margin:var(--s1) 0 0; font-size:17px; overflow-wrap:anywhere; }
+.contact-info dd a{ text-underline-offset:4px; }
+.contact-form{ margin-top:var(--s6); }
+@media (min-width:960px){
+  .contact-info{ grid-column:1 / 5; }
+  .contact-form{ grid-column:6 / 13; margin-top:0; }
+}
+.schedule{ background:var(--card); border:1px solid var(--ink); border-radius:var(--r); }
+.schedule .dir-head{ border-radius:0; }
+.field{ display:grid; grid-template-columns:1fr; gap:var(--s2); padding:var(--s3); border-bottom:1px solid var(--rule); }
+@media (min-width:600px){ .field{ grid-template-columns:184px 1fr; gap:var(--s3); align-items:start; } }
+.field label{ display:flex; gap:12px; align-items:center; font-weight:600; padding-top:12px; }
+.field label .n{ font:500 12px/1 var(--mono); width:24px; height:24px; display:grid; place-items:center; border:1px solid var(--ink); border-radius:var(--r); flex:none; }
+.field label .opt{ font:400 12px/16px var(--mono); color:var(--slate); font-weight:400; }
+.field input[type=text], .field input[type=tel], .field textarea{
+  width:100%; font:400 16px/24px var(--sans); color:var(--ink);
+  padding:12px; border:1px solid var(--slate); border-radius:var(--r); background:#fff;
+}
+.field textarea{ min-height:120px; resize:vertical; }
+.field input[type=file]{ font:400 15px/24px var(--sans); padding:12px 0; max-width:100%; }
+.field input[type=file]::file-selector-button{ font:600 15px/24px var(--sans); color:var(--ink); background:var(--paper); border:1px solid var(--ink); border-radius:var(--r); padding:var(--s2) var(--s3); margin-right:12px; cursor:pointer; }
+.field input:focus-visible, .field textarea:focus-visible{ outline-offset:2px; }
+.field [aria-invalid="true"]{ border-color:var(--error); border-width:2px; padding:11px; }
+.field .err{ display:none; color:var(--error); font-size:14px; line-height:20px; margin-top:var(--s2); }
+.field .err.show{ display:block; }
+.field .help{ font-size:14px; line-height:20px; color:var(--slate); margin-top:var(--s1); }
+.form-foot{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s3); padding:var(--s3); }
+.form-foot p{ font-size:14px; line-height:20px; color:var(--slate); }
+.form-status{ margin:0 var(--s3) var(--s3); padding:12px var(--s3); border:1px solid var(--ink); border-radius:var(--r); background:var(--paper); display:none; font-size:15px; }
+.form-status.show{ display:flex; gap:var(--s2); align-items:center; }
+
+/* ---------- Footer ---------- */
+.site-footer{ background:var(--ink); color:#fff; padding:var(--s6) 0; }
+.foot-grid{ display:grid; gap:var(--s5); }
+@media (min-width:768px){ .foot-grid{ grid-template-columns:repeat(3,1fr); gap:var(--s4); } }
+.site-footer .word{ font:700 20px/24px var(--sans); font-stretch:88%; letter-spacing:.08em; text-transform:uppercase; }
+.site-footer p, .site-footer li{ color:#d5dde4; font-size:15px; }
+.site-footer a{ color:#fff; text-underline-offset:4px; }
+.site-footer ul{ list-style:none; margin:0; padding:0; }
+.site-footer li + li{ margin-top:var(--s1); }
+.site-footer .nameplate{ border-color:#fff; margin-top:var(--s3); }
+.site-footer .nameplate .np-k{ background:#fff; color:var(--ink); }
+.site-footer .nameplate .np-v{ background:var(--ink); color:#fff; }
+.foot-base{ margin-top:var(--s6); padding-top:var(--s3); border-top:1px solid rgba(255,255,255,.22); font:400 12px/16px var(--mono); color:#c9d3dc; display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s2); }
+
+/* ---------- Mobile call bar ---------- */
+.callbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  min-height:64px; padding:var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom));
+  background:var(--ink); color:#fff; text-decoration:none;
+  font:700 18px/24px var(--sans); border-top:2px solid #fff;
+}
+.callbar .k{ font:500 12px/16px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#c9d3dc; }
+@media (min-width:768px){ .callbar{ display:none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top" aria-label="Victra Electric Ltd., back to top">
+      <img src="../../Logos/1000004998-id-0d173d5f-a33e-4462-b247-66fa7c585504.png" width="384" height="256" alt="Victra Electric Ltd.">
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <ul>
+        <li><a href="#services"><span class="n">1</span><span class="lbl">Services</span></a></li>
+        <li><a href="#work"><span class="n">3</span><span class="lbl">Work</span></a></li>
+        <li><a href="#about"><span class="n">4</span><span class="lbl">About</span></a></li>
+        <li><a href="#licence"><span class="n">5</span><span class="lbl">Licence</span></a></li>
+        <li><a href="#contact"><span class="n">8</span><span class="lbl">Quote</span></a></li>
+      </ul>
+    </nav>
+    <a class="header-phone" href="tel:+16723241366">
+      <span class="lbl">Call Nathan</span>
+      <span class="num">(672) 324-1366</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top" aria-labelledby="h-hero">
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <h1 id="h-hero">Electrical work for houses and small businesses in Victoria.</h1>
+      <p class="lede">Panel replacements, service upgrades, generator transfer panels, heat pump wiring and lighting. Victra Electric is Nathan Dressler, licensed with Technical Safety BC. The person who answers the phone is the electrician who does the job.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="tel:+16723241366">Call <span class="nowrap">(672) 324-1366</span></a>
+        <a class="btn btn-quiet" href="#contact">Request a quote</a>
+      </div>
+
+      <nav class="directory" aria-labelledby="dir-title">
+        <div class="dir-head"><span id="dir-title">Directory</span><span>This page, 8 positions</span></div>
+        <ul class="dir-grid">
+          <li><a href="#services"><span class="pos">1</span><span class="lbl">Services</span><span class="nt">What I take on</span></a></li>
+          <li><a href="#before-after"><span class="pos">2</span><span class="lbl">Before &amp; after</span><span class="nt">One wall, three days</span></a></li>
+          <li><a href="#work"><span class="pos">3</span><span class="lbl">Work</span><span class="nt">Six recent jobs</span></a></li>
+          <li><a href="#about"><span class="pos">4</span><span class="lbl">About</span><span class="nt">Who you’ll deal with</span></a></li>
+          <li><a href="#licence"><span class="pos">5</span><span class="lbl">Licence</span><span class="nt">LIC-00215210</span></a></li>
+          <li><a href="#reviews"><span class="pos">6</span><span class="lbl">Reviews</span><span class="nt">Placeholder</span></a></li>
+          <li><a href="#area"><span class="pos">7</span><span class="lbl">Service area</span><span class="nt">Towns to confirm</span></a></li>
+          <li><a href="#contact"><span class="pos">8</span><span class="lbl">Quote</span><span class="nt">Phone, email or form</span></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <figure class="hero-photo">
+      <img class="photo ar-3x4" src="../../site-photos/after/panel-new-3__20261015_123643.jpg" width="1800" height="2400"
+           alt="Square D subpanel with the cover off. Black, red and blue conductors run neatly around the edge of the box, each tagged with its circuit number.">
+      <figcaption class="note"><span class="ref">15&nbsp;Oct 2026 · Subpanel</span>Square&nbsp;D subpanel, cover off. Each conductor tagged with its circuit: 1, 3, 5, 7, 9, P1, P2.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Licence strip: one fixed spot under the hero -->
+<div class="licence-strip">
+  <div class="wrap inner">
+    <a class="nameplate" href="#licence" aria-label="Licence LIC-00215210, details below">
+      <span class="np-k">Licence</span><span class="np-v">LIC-00215210</span>
+    </a>
+    <div class="facts">
+      <span>Technical Safety BC</span>
+      <span><span class="dot" aria-hidden="true"></span>Active</span>
+      <span>Nathan Dressler, FSR&nbsp;B</span>
+      <a class="check" href="https://www.technicalsafetybc.ca/regulatory-resources/find-a-licensed-contractor/contractor?id=8BF3FD39-B732-F111-88B4-7CED8DE0B019" target="_blank" rel="noopener">Check it on technicalsafetybc.ca<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- 1 Services -->
+<section class="section" id="services" aria-labelledby="h-services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-services"><span class="pos">1</span><span class="name">Services</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note"><span><span class="dot" aria-hidden="true"></span> In the photos on this page</span><span><span class="dot hollow" aria-hidden="true"></span> To confirm</span></p>
+    </div>
+    <p class="lede" style="margin-bottom:var(--s5)">Residential and light commercial work. If the job isn’t listed, ask.</p>
+
+    <ol class="circuits">
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">1</span>
+        <div class="body">
+          <h3>Panel replacements and upgrades</h3>
+          <p>Old or full panels replaced. Circuits traced, landed in order and written up on the new directory.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#top">hero photo</a>, <a href="#w-04">W-04</a></span></p>
+        </div>
+      </li>
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">2</span>
+        <div class="body">
+          <h3>Service upgrades</h3>
+          <p>New mast, meter base and service entrance, so the house can take a bigger panel.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#before-after">before &amp; after</a>, <a href="#w-03">W-03</a></span></p>
+        </div>
+      </li>
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">3</span>
+        <div class="body">
+          <h3>Generator transfer panels</h3>
+          <p>A transfer panel beside the main panel, so the circuits you pick can run off a generator in an outage.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#w-01">W-01</a></span></p>
+        </div>
+      </li>
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">4</span>
+        <div class="body">
+          <h3>Heat pump wiring</h3>
+          <p>The circuit from the panel, a disconnect at the outdoor unit, and the run between them.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#w-02">W-02</a></span></p>
+        </div>
+      </li>
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">5</span>
+        <div class="body">
+          <h3>Interior and kitchen lighting</h3>
+          <p>Pendants, fixtures and kitchen lighting, spaced and set level.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#w-06">W-06</a></span></p>
+        </div>
+      </li>
+      <li class="circuit">
+        <span class="pos" aria-hidden="true">6</span>
+        <div class="body">
+          <h3>Light commercial service work</h3>
+          <p>Panels, disconnects and labelling for shops and small commercial buildings.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>See <a href="#w-05">W-05</a>, <a href="#about">service room</a></span></p>
+        </div>
+      </li>
+      <li class="circuit placeholder">
+        <span class="pos" aria-hidden="true">7</span>
+        <div class="body">
+          <h3>EV chargers</h3>
+          <p>Placeholder: confirm with Nathan before this goes live.</p>
+          <p class="status"><span class="dot hollow" aria-hidden="true"></span><span>To confirm</span></p>
+        </div>
+      </li>
+      <li class="circuit spare">
+        <span class="pos" aria-hidden="true">8</span>
+        <div class="body">
+          <h3>Spare</h3>
+          <p>Something not listed? Call and describe it. I’ll tell you if it’s work I&nbsp;do.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2 Before & after -->
+<section class="section white" id="before-after" aria-labelledby="h-ba">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-ba"><span class="pos">2</span><span class="name">Before &amp; after</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note">Same wall, same spot</p>
+    </div>
+    <div class="grid">
+      <div class="ba-wrap">
+        <div class="ba" id="ba">
+          <img src="../../site-photos/pairs/01-exterior-service-upgrade/before__20261002_084654.jpg" width="1800" height="2400" loading="lazy"
+               alt="Before: side wall of a stucco house with no meter base, only small grey utility boxes and loose cables.">
+          <img class="after" src="../../site-photos/pairs/01-exterior-service-upgrade/after__20261005_153645.jpg" width="1800" height="2400" loading="lazy"
+               alt="After: the same wall with a new steel service mast running up to the roofline, conduit, and a grey meter base with the meter installed.">
+          <span class="tag l">Before · 2&nbsp;Oct</span>
+          <span class="tag r">After · 5&nbsp;Oct</span>
+          <span class="handle" aria-hidden="true"></span>
+          <label class="visually-hidden" for="ba-range">Compare before and after. Move left to show more of the after photo, right to show more of the before photo.</label>
+          <input id="ba-range" type="range" min="0" max="100" value="50" step="1">
+        </div>
+        <p class="hint">Drag the handle, or tab to it and use the arrow keys.</p>
+      </div>
+
+      <div class="ba-sheet">
+        <p class="lede">No meter on this wall before. A new mast, conduit and meter base after.</p>
+        <dl class="spec">
+          <div><dt>Job</dt><dd>Service upgrade, exterior wall</dd></div>
+          <div><dt>Work</dt><dd>Service mast, conduit run, meter base</dd></div>
+          <div><dt>Before</dt><dd>2&nbsp;Oct 2026</dd></div>
+          <div><dt>After</dt><dd>5&nbsp;Oct 2026</dd></div>
+          <div><dt>Related</dt><dd><a href="#w-03">W-03</a>, a meter base from another job with the cover off</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Work -->
+<section class="section" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-work"><span class="pos">3</span><span class="name">Work</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note">Dates are the day the photo was taken</p>
+    </div>
+    <ul class="plates">
+      <li id="w-01">
+        <figure>
+          <img class="photo ar-4x5" src="../../site-photos/after/garage-generator-panel-new__20260428_172611.jpg" width="1800" height="2400" loading="lazy"
+               alt="Generac generator transfer panel mounted beside a new white Siemens panel on a plywood backboard in a garage, cables strapped in straight runs.">
+          <figcaption class="note"><span class="ref">W-01 · 28&nbsp;Apr 2026</span>Generac transfer panel beside a new Siemens panel, on the original backboard.</figcaption>
+        </figure>
+      </li>
+      <li id="w-02">
+        <figure>
+          <img class="photo ar-4x5" src="../../site-photos/after/heat-pump-disconnect__20261009_144422.jpg" width="1800" height="2400" loading="lazy"
+               alt="Grey heat pump on a flat roof with a disconnect switch and a weatherproof receptacle on its side, fed by black liquid-tight conduit.">
+          <figcaption class="note"><span class="ref">W-02 · 9&nbsp;Oct 2026</span>Rooftop heat pump. Disconnect and weatherproof receptacle at the unit, liquid-tight conduit to the roof entry.</figcaption>
+        </figure>
+      </li>
+      <li id="w-03">
+        <figure>
+          <img class="photo ar-4x5" src="../../site-photos/after/meter-base-new-2__20261014_133852.jpg" width="1800" height="2400" loading="lazy"
+               alt="Meter base with the cover off. Black line conductors loop in from the top to the meter jaws; load conductors and a green ground leave through the bottom.">
+          <figcaption class="note"><span class="ref">W-03 · 14&nbsp;Oct 2026</span>Meter base, cover off. Line side looped in from the top, load side out the bottom.</figcaption>
+        </figure>
+      </li>
+      <li id="w-04">
+        <figure>
+          <img class="photo ar-4x5" src="../../site-photos/after/panel-new-main-closeup__20261005_113424.jpg" width="1800" height="2400" loading="lazy"
+               alt="Close-up of a new white panel’s 200 amp main breaker, with black and white service conductors looped in and landed on the lugs, and a green ground wire.">
+          <figcaption class="note"><span class="ref">W-04 · 5&nbsp;Oct 2026</span>200&nbsp;A main breaker in a new Schneider panel. Service conductors given slack and landed on the lugs.</figcaption>
+        </figure>
+      </li>
+      <li id="w-05">
+        <figure>
+          <img class="photo ar-4x5" src="../../site-photos/after/commercial-distribution-labelled__20260423_112411.jpg" width="1800" height="2400" loading="lazy"
+               alt="Grey commercial distribution switches. A printed label on one reads Do not use for service, Use local disconnect.">
+          <figcaption class="note"><span class="ref">W-05 · 23&nbsp;Apr 2026</span>Commercial distribution section. Printed label: do not use for service, use the local disconnect.</figcaption>
+        </figure>
+      </li>
+      <li id="w-06">
+        <figure>
+          <img class="photo ar-4x5" style="object-position:50% 30%" src="../../site-photos/after/pendant-lights__20260611_100717.jpg" width="1800" height="2400" loading="lazy"
+               alt="Three brass dome pendant lights hanging in a row over a dark stone kitchen counter, beside a window and a door to a deck.">
+          <figcaption class="note"><span class="ref">W-06 · 11&nbsp;Jun 2026</span>Three brass pendants over a kitchen peninsula, evenly spaced along the counter.</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4 About -->
+<section class="section white" id="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-about"><span class="pos">4</span><span class="name">About</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note">One electrician, start to finish</p>
+    </div>
+    <div class="grid">
+      <div class="about-text">
+        <p>I’m Nathan Dressler. I run Victra Electric myself, so the person who looks at the job and quotes it is the person who does the work.</p>
+        <p>I hold an FSR&nbsp;B, which is BC’s certificate for supervising electrical work, and the company is licensed with Technical Safety BC. The jobs on this page are recent ones.</p>
+        <p>If you’re not sure what you need, call and describe it. I’ll tell you plainly whether it’s something I do.</p>
+        <div class="signoff">
+          <div class="placeholder-box portrait-ph">Photo of Nathan goes here</div>
+          <div>
+            <strong>Nathan Dressler, FSR&nbsp;B</strong>
+            <span>Owner, Victra Electric Ltd.</span>
+          </div>
+        </div>
+      </div>
+      <figure class="about-photo">
+        <img class="photo ar-4x3" src="../../site-photos/after/commercial-service-room-new__20260422_170756.jpg" width="2400" height="1800" loading="lazy"
+             alt="Commercial service room with a new grey panel labelled Panel A on the left and a row of labelled disconnects and meters to the right. A label printer sits on the bench.">
+        <figcaption class="note"><span class="ref">22&nbsp;Apr 2026 · Commercial service room</span>New Panel&nbsp;A on the left, printed labels on each disconnect. The label printer is on the bench.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Licence -->
+<section class="section" id="licence" aria-labelledby="h-licence">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-licence"><span class="pos">5</span><span class="name">Licence</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note">Check it yourself on Technical Safety BC</p>
+    </div>
+    <div class="grid">
+      <div class="lic-plate on-ink">
+        <p class="np-type">Licensed electrical contractor</p>
+        <p class="np-number">LIC-00215210</p>
+        <dl class="np-data">
+          <div><dt>Issued by</dt><dd>Technical Safety BC</dd></div>
+          <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Active</dd></div>
+          <div><dt>Holder</dt><dd>Victra Electric Ltd.</dd></div>
+          <div><dt>FSR</dt><dd>Nathan Dressler, FSR&nbsp;B</dd></div>
+        </dl>
+        <a class="btn" href="https://www.technicalsafetybc.ca/regulatory-resources/find-a-licensed-contractor/contractor?id=8BF3FD39-B732-F111-88B4-7CED8DE0B019" target="_blank" rel="noopener">Look it up on technicalsafetybc.ca<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+      <div class="lic-notes">
+        <dl>
+          <div><dt>Contractor licence</dt><dd>Technical Safety BC licenses electrical contractors in the province. The link on the plate opens this licence on their site.</dd></div>
+          <div><dt>FSR&nbsp;B</dt><dd>Field Safety Representative, class&nbsp;B. BC’s certificate for supervising electrical work. Nathan holds it.</dd></div>
+        </dl>
+        <div class="placeholder-box">Insurance and WorkSafeBC details go here once confirmed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Reviews + 7 Service area -->
+<div class="section">
+  <div class="wrap pair">
+    <section id="reviews" aria-labelledby="h-reviews">
+      <div class="sec-head">
+        <h2 class="plate" id="h-reviews"><span class="pos">6</span><span class="name">Reviews</span></h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="placeholder-box">
+        <div>
+          <span class="ph-label">Placeholder</span>
+          Google reviews embed goes here.<br>Nothing is shown until there are real reviews.
+        </div>
+      </div>
+    </section>
+    <section id="area" aria-labelledby="h-area">
+      <div class="sec-head">
+        <h2 class="plate" id="h-area"><span class="pos">7</span><span class="name">Service area</span></h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="placeholder-box">
+        <div style="width:100%">
+          <span class="ph-label">Placeholder: towns to confirm with Nathan</span>
+          <ul class="towns">
+            <li>Victoria</li><li>Saanich</li>
+            <li>Oak Bay</li><li>Esquimalt</li>
+            <li>View Royal</li><li>Langford</li>
+            <li>Colwood</li><li>Central Saanich</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 8 Contact -->
+<section class="section white" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="plate" id="h-contact"><span class="pos">8</span><span class="name">Quote</span></h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="sec-note">Phone is fastest</p>
+    </div>
+    <div class="grid">
+      <div class="contact-info">
+        <a class="big" href="tel:+16723241366">(672) 324-1366</a>
+        <dl>
+          <div><dt>Email</dt><dd><a href="mailto:nathan@victraelectric.ca">nathan@victraelectric.ca</a></dd></div>
+          <div><dt>Based in</dt><dd>Victoria, BC</dd></div>
+          <div><dt>Licence</dt><dd class="mono">LIC-00215210</dd></div>
+        </dl>
+      </div>
+
+      <form class="contact-form schedule" id="quote" novalidate>
+        <div class="dir-head"><span>Quote request</span><span>Goes straight to Nathan</span></div>
+        <div class="field">
+          <label for="f-name"><span class="n" aria-hidden="true">1</span>Name</label>
+          <div>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+            <p class="err" id="e-name">Add your name so I know who I’m calling back.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-phone"><span class="n" aria-hidden="true">2</span>Phone</label>
+          <div>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone">
+            <p class="err" id="e-phone">Add a phone number I can reach you on.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-area"><span class="n" aria-hidden="true">3</span>Address or area</label>
+          <div>
+            <input id="f-area" name="area" type="text" autocomplete="street-address" required aria-describedby="h-area-help e-area">
+            <p class="help" id="h-area-help">A street address, or just the neighbourhood for now.</p>
+            <p class="err" id="e-area">Add an address or area so I know where the job is.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-need"><span class="n" aria-hidden="true">4</span>What you need</label>
+          <div>
+            <textarea id="f-need" name="need" required aria-describedby="h-need-help e-need"></textarea>
+            <p class="help" id="h-need-help">For example: “Panel is full, want to add a heat pump.”</p>
+            <p class="err" id="e-need">Tell me a little about the job.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-photo"><span class="n" aria-hidden="true">5</span><span>Photo <span class="opt">optional</span></span></label>
+          <div>
+            <input id="f-photo" name="photo" type="file" accept="image/*" multiple aria-describedby="h-photo-help">
+            <p class="help" id="h-photo-help">A photo of the panel with the door open helps me quote.</p>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit">Send request</button>
+          <p>Or call <a href="tel:+16723241366" class="nowrap">(672) 324-1366</a>.</p>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer on-ink">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="word">Victra Electric Ltd.</p>
+        <p style="margin-top:var(--s2)">Nathan Dressler, FSR&nbsp;B<br>Victoria, BC</p>
+        <a class="nameplate" href="https://www.technicalsafetybc.ca/regulatory-resources/find-a-licensed-contractor/contractor?id=8BF3FD39-B732-F111-88B4-7CED8DE0B019" target="_blank" rel="noopener">
+          <span class="np-k">Licence</span><span class="np-v">LIC-00215210</span><span class="visually-hidden"> on Technical Safety BC (opens in a new tab)</span>
+        </a>
+      </div>
+      <div>
+        <ul>
+          <li><a href="tel:+16723241366">(672) 324-1366</a></li>
+          <li><a href="mailto:nathan@victraelectric.ca">nathan@victraelectric.ca</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#services">1 Services</a></li>
+          <li><a href="#work">3 Work</a></li>
+          <li><a href="#about">4 About</a></li>
+          <li><a href="#licence">5 Licence</a></li>
+          <li><a href="#contact">8 Quote</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Victra Electric Ltd.</span>
+      <span>Licensed electrical contractor, Technical Safety BC, LIC-00215210</span>
+    </div>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+16723241366"><span class="dot" aria-hidden="true"></span><span class="k">Call</span><span>(672) 324-1366</span></a>
+
+<script>
+// Before/after slider: the range input drives the clip position.
+(function(){
+  var ba = document.getElementById('ba');
+  var r = document.getElementById('ba-range');
+  if(!ba || !r) return;
+  function set(){ ba.style.setProperty('--pos', r.value + '%'); }
+  r.addEventListener('input', set);
+  set();
+})();
+
+// Quote form: required-field checks with visible messages. Mockup only, nothing is sent.
+(function(){
+  var form = document.getElementById('quote');
+  var status = document.getElementById('form-status');
+  if(!form) return;
+  function check(el){
+    var ok = el.value.trim() !== '';
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    var err = document.getElementById('e-' + el.id.replace('f-',''));
+    if(err) err.classList.toggle('show', !ok);
+    return ok;
+  }
+  form.querySelectorAll('[required]').forEach(function(el){
+    el.addEventListener('blur', function(){ if(el.getAttribute('aria-invalid') === 'true') check(el); });
+    el.addEventListener('input', function(){ if(el.getAttribute('aria-invalid') === 'true') check(el); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var first = null;
+    form.querySelectorAll('[required]').forEach(function(el){
+      if(!check(el) && !first) first = el;
+    });
+    if(first){ first.focus(); status.classList.remove('show'); return; }
+    status.innerHTML = '<span class="dot" aria-hidden="true"></span><span>Mockup: this form isn’t connected yet. On the live site it would go to Nathan.</span>';
+    status.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

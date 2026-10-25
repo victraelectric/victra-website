@@ -1,0 +1,1186 @@
+[
+  {
+    "angle": "trust",
+    "findings": [
+      {
+        "finding": "Put the licence number in the header or footer of every page, and make it a clickable link or a clear 'verify me' instruction pointing at the official regulator lookup (Technical Safety BC, Ontario ESA, or the US state board).",
+        "type": "do",
+        "why": "Agencies say a visible, checkable licence number is the top trust signal. In BC, licensed electrical contractors have had to put the licence number on all digital advertising since Jan 1, 2023. In Ontario, ESA says the ECRA/ESA number must be on the website, ads and vehicles.",
+        "sources": [
+          "https://blog.technicalsafetybc.ca/4-tips-to-help-you-find-the-right-contractor",
+          "https://esasafe.com/contractors/display-your-licence/",
+          "https://biziq.com/blog/anatomy-of-a-high-converting-electrician-website-design-usability-best-practices/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Use the exact licence format each regulator expects: BC 'LEL' + number (searchable as one string, no spaces or dashes), Ontario 'ECRA/ESA Lic' + number. Never show a placeholder, expired or borrowed number.",
+        "type": "do",
+        "why": "TSBC's lookup is built around these formats. ESA publicly warned about a case where someone advertised using another company's licence number, so homeowners are being told to cross-check numbers against the lookup.",
+        "sources": [
+          "https://technicalsafetybc.ca/regulatory-resources/licensed-contractor-guide",
+          "https://newswire.ca/news-releases/how-to-verify-a-licensed-electrical-contractor-828137681.html",
+          "https://esasafe.com/newsroom-2020/how-to-verify-a-licensed-electrical-contractor"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "US licensing is state-by-state and tiered (master electrician versus electrical contractor business licence). Show the licence class and number that matches the work, and link to the state board lookup (e.g. Florida's myfloridalicense, California's contractor board). Check the friend's state statute for any advertising-number requirement.",
+        "type": "do",
+        "why": "Master electricians usually pull permits, and a contractor licence is a business licence that generally requires a master on staff. Lookups show status and expiry, so a stale number is a visible risk. I found no single national advertising rule.",
+        "sources": [
+          "https://www2.myfloridalicense.com/electrical-contractors/electrical-contractors-business-information/",
+          "https://www.statecreds.com/resources/electrician-license-lookup",
+          "https://commerce.wa.gov.au/publications/guidelines-inclusion-licence-numbers-advertising-electrical-contractor"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "In Canada, show the trade certificate and the business licence separately: Red Seal / provincial journeyperson on the people, and the electrical contractor licence on the company. Do not describe Red Seal as a licence.",
+        "type": "do",
+        "why": "Red Seal is a national endorsement, not a licence. Provincial trade certification and the contractor licence are separate things, and mixing them up looks careless to anyone who knows the trade.",
+        "sources": [
+          "https://www.homestars.com/blog/safely-hire-electrician-alberta",
+          "https://esasafe.com/poweryourlife/licensed-electrical-contractor-or-certified-electrician/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "State insurance concretely: general liability, with the amount if the owner is willing, plus workers' compensation (WCB in Canada). Add 'proof of insurance / WCB clearance available on request'. Only say 'bonded' if it is true, since bonding is a separate product that protects against non-performance.",
+        "type": "do",
+        "why": "Consumer guides tell homeowners to demand proof of both liability and workers' comp coverage and not to take the contractor's word for it. A specific statement reads as more credible than a bare 'fully insured' badge.",
+        "sources": [
+          "https://checkbook.org/national/electricians",
+          "https://havan.ca/empower-yourself-with-knowledge-when-hiring-an-electrician-in-vancouver/",
+          "https://www.fbfs.com/learning-center/questions-before-hiring-an-electrician"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Use real photos of the actual owner, crew, trucks and finished jobs (panels, rough-in, a tidy install) on the home page, About page and service pages. Skip stock photos of smiling electricians, or limit them to non-people backgrounds.",
+        "type": "do",
+        "why": "Many agency write-ups, and the Housecall Pro guide, say real images beat stock. The headline lifts (35% to 105%) come from marketing blogs that cite each other, so treat the numbers as unproven. VWO cautions that human photos are not a guaranteed win, so test it.",
+        "sources": [
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://www.housecallpro.com/resources/electrician-websites/",
+          "https://vwo.com/blog/stock-photos-reduce-conversion",
+          "https://pipelineon.com/blog/website-photos-stock-vs-real/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Name the owner on a first-person About page with a real photo, years in business, the home area, and the licence details. Include named staff with their certifications if there is a team.",
+        "type": "do",
+        "why": "Simpro suggests a first-person About page that mentions how long you've served the area. For a 1-10 person shop, the owner's face and name is the main differentiator against big franchises and lead-gen sites.",
+        "sources": [
+          "https://www.simprogroup.com/blog/electrical-business-websites",
+          "https://emulent.com/resources/why-professional-team-photos-build-instant-trust/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Show Google reviews as a live embed or as screenshots linked to the Google listing, with full reviewer names and dates, not typed-in testimonials with first names only. If there are fewer than about 5 good reviews, show a short real section and link to the Google profile.",
+        "type": "do",
+        "why": "Embedded reviews are seen as more credible because the owner cannot easily edit them. A thin or cherry-picked testimonial block can hurt trust. The first-name-only point is my inference, not a finding. Note that a service-area-only Google profile with a hidden address may not pull into embed widgets.",
+        "sources": [
+          "https://www.trustsignals.com/blog/embedding-google-reviews",
+          "https://www.silverservers.com/business-website-seo-and-marketing/google-reviews-vs-website-testimonials-should-testimonials-be-on-your-website",
+          "https://www.onelocal.com/?p=1921"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Never fabricate or lightly rewrite reviews. In the US the FTC fake-review rule (16 CFR 465) has applied since Oct 21, 2024, and consumers already assume many reviews are fake. Ask real customers for reviews and use real ones.",
+        "type": "avoid",
+        "why": "BrightLocal's older surveys: 62% thought they saw a fake review in 2021, and 67% said fake reviews made them distrust reviews in general. Invented testimonials are both a legal risk and a trust risk. The 2025 survey itself was not retrieved, and the FTC detail comes from a secondary source.",
+        "sources": [
+          "https://www.brightlocal.com/learn/fake-reviews-are-a-real-problem-8-statistics-that-show-why/",
+          "https://www.brightlocal.com/research/consumer-reviews/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Add third-party badges (HomeStars Verified or Best of Award in Canada, BBB, Angi in the US) only if the friend actually holds them, and link each badge to the live profile. Do not use a row of generic 'trusted / guaranteed' icons.",
+        "type": "do",
+        "why": "HomeStars' Verified badge involves background, credit, GST/HST and licence checks, and it sits on paid profiles. These are the platform's own claims. BBB listings show licence numbers that BBB does not verify, so a badge is weaker than the regulator lookup.",
+        "sources": [
+          "https://homestars.com/pro-centre/give-clients-the-confidence-to-hire-you-with-verification-webinar",
+          "https://www.homestars.com/blog/what-are-homestars-best-of-awards",
+          "https://www.bbb.org/ca/bc/victoria/profile/electrician/compass-electric-ltd-0047-90007992"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Show a real business address or at least the town and a clear service-area list, a local phone number, and an email on the business's own domain (name@company.ca, not a free Gmail address). If the owner works from home, say 'based in [town]' and list the towns served.",
+        "type": "do",
+        "why": "Consumer-protection lists treat no physical address, a PO box or a cell-only business as red flags, and say a Gmail address alone isn't proof of fraud but invites more digging. A home-based owner should not put a home address on Google if the profile rules do not allow it.",
+        "sources": [
+          "https://thecraftsmanblog.com/?p=1386632",
+          "https://www.foxnews.com/real-estate/7-was-to-spot-a-potentially-bad-contractor",
+          "https://www.wsmv.com/2021/12/15/how-spot-red-flags-shady-contractor/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not use fake urgency ('today only', countdown timers, '50% off'), headline prices that look too good, or door-to-door-style pressure. Offer clear, honest ways to book: 'free estimate' only if true, written quotes, and a plain description of how pricing works.",
+        "type": "avoid",
+        "why": "High-pressure 'today only' pricing, cash-only or full-upfront payment, no written contract and refusing references are the standard scam signs in homeowner-protection guides. The site should mirror the opposite behaviour.",
+        "sources": [
+          "https://thecraftsmanblog.com/?p=1386632",
+          "https://www.wsmv.com/2021/12/15/how-spot-red-flags-shady-contractor/",
+          "https://www.foxnews.com/real-estate/7-was-to-spot-a-potentially-bad-contractor"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "State warranty and guarantee terms in specific language (for example workmanship covered for a stated number of years, permits pulled and inspections passed) and say who stands behind them.",
+        "type": "do",
+        "why": "Agency guides list permit-pulling practice, licence and insurance as things to show openly. A licensed contractor can pull permits and make sure the work meets code, which is a real differentiator against unlicensed handymen. No source gave warranty-wording tests, so the exact terms are for the owner to decide.",
+        "sources": [
+          "https://otrucking.com/resources/web-guides/electrician-website-that-proves-safety-and-licensing/",
+          "https://blog.technicalsafetybc.ca/4-tips-to-help-you-find-the-right-contractor"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Copy should be specific to the business: town names, the actual jobs done (panel upgrades, EV chargers, knob-and-tube replacement), real project write-ups, and the owner's own voice. Run a deletion test on every sentence: could any electrician say this?",
+        "type": "do",
+        "why": "Design write-ups on AI-looking sites name generic hero headlines ('Transform your business'), three icon cards, invented-sounding testimonials and tidy repeated sentence patterns as tells. The fix they recommend is concrete, local detail and real photos.",
+        "sources": [
+          "https://www.925studios.co/blog/ai-slop-web-design-guide",
+          "https://impakter.com/mistakes-building-website-with-ai/",
+          "https://www.sowebsites.co.za/blog/publish-ai-generated-website"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not use AI-generated photos of crews, trucks, storefronts or finished work. If AI images appear at all, keep them to abstract illustrations.",
+        "type": "avoid",
+        "why": "AI image artifacts (odd hands, ears, eyes) are visible, and one source argues that a fake storefront makes people doubt the phone number next to it. For electrical work, a fake photo of wiring invites an inspector's eye.",
+        "sources": [
+          "https://infomedia.com/blog/dangers-of-using-ai-photos-copy-on-your-website/",
+          "https://www.925studios.co/blog/ai-slop-web-design-guide"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Treat the trust bar as a checklist for the build: licence number and lookup link, insurance and WCB statement, real owner and crew photos, live Google reviews, address or service area, local phone, domain email, warranty, years in business. Test with a stranger or two before launch.",
+        "type": "insight",
+        "why": "All of this evidence comes from agency, vendor and regulator pages. I found no independent controlled study of what trust features move electrician-site conversions, and several percentages repeat unverified secondary claims. Treat the percentages as unverified and favour the regulator-backed items.",
+        "sources": [
+          "https://www.housecallpro.com/resources/electrician-websites/",
+          "https://biziq.com/blog/anatomy-of-a-high-converting-electrician-website-design-usability-best-practices/",
+          "https://hookagency.com/blog/what-makes-a-good-business-contractor-website/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Put the licence number on the trucks, quotes and invoices as well as the site, and keep the website consistent with them. In Ontario ESA requires the number on vehicles (at least one inch high, with the 'ECRA/ESA Lic' prefix) and in all communications with the public.",
+        "type": "do",
+        "why": "Homeowners cross-check the estimate, the truck and the website. Consistency across all three is both a regulator requirement in Ontario and a quick legitimacy test. It also gives real truck photos a trust job.",
+        "sources": [
+          "https://esasafe.com/contractors-administration-and-compliance/do-i-have-to-place-my-electrical-contractor-number-on-my-vehicles-what-is-the-standard-size-and-location/",
+          "https://esasafe.com/contractor-licensing-master-electricians/display-ecra-esa-licence/"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "summary": "Trust signals for a small electrical contractor site come down to proof a stranger can check: a visible licence number linked to the regulator lookup (BC rules since 2023, Ontario ESA rules, US state boards), specific insurance and WCB statements, real photos of the owner, crew, trucks and jobs, live Google reviews, a real address or service area, a local phone, a domain email and concrete warranty terms. Avoid fake urgency, stock or AI-generated photos, fabricated testimonials, and generic AI-style copy. Regulator sources are solid. The conversion percentages come from agency blogs and are unverified, and I found no independent survey ranking trust factors for electricians."
+  },
+  {
+    "angle": "visual",
+    "summary": "Research on visual design for small electrical contractor sites. Sources are mostly agency and vendor blogs, so there are no independent conversion studies. The signals are consistent across sources: real photos and visible proof beat polish, and \"AI slop\" comes from unchosen defaults. Searches found no Reddit threads and no trade-specific typography or colour studies, so font and palette recommendations are inference from general trend and slop-critique sources. Several example sites below were praised by vendor listicles; their quality is unverified by me beyond those descriptions.",
+    "findings": [
+      {
+        "finding": "Use real photos of the friend's own crew, trucks and finished jobs in the hero and throughout; ban stock photos. A branded van on a residential street, a crew member at a panel, or a logo-wrapped truck is a strong hero. Even a clear phone photo of the uniformed crew at a finished job is enough.",
+        "type": "do",
+        "why": "This is the most repeated point across agency sources. The one hard number comes from a stock-photo seller's survey: 98% say authentic images are pivotal to trust, and about 90% want to know if an image is AI-made. Stated attitude, not conversion data.",
+        "sources": [
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://hookagency.com/blog/contractor-photo-shoot-ideas/",
+          "https://linknow.com/blog/2026/07/31/why-our-clients-with-original-photos-tend-to-perform-better/",
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Do not use AI-generated photos or fake 'electrician' imagery. If photos are scarce at launch, use fewer, real ones with clean layout rather than filling gaps with generated or stock images.",
+        "type": "avoid",
+        "why": "Consumers increasingly want to know if an image is AI-made; generic imagery is the first thing the 'gut check' catches on template sites.",
+        "sources": [
+          "https://linknow.com/blog/2026/07/31/why-our-clients-with-original-photos-tend-to-perform-better/",
+          "https://webolutionsmarketingagency.com/blog/web-design-usability/construction-home-improvement-websites-that-build-trust/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Avoid the AI-slop visual fingerprint: Inter/Roboto/system font everywhere, indigo-to-purple gradients (and gradient headline text), a centred hero with a pill badge and two buttons, a row of three identical rounded cards with soft shadows, thin-line generic icons, glassmorphism/glow, and the same fade-and-slide-up on every section.",
+        "type": "avoid",
+        "why": "Several slop-critique sources list these as the statistical median of AI training data (largely Tailwind's indigo default). They read as 'could be any company'. These sources sell design tooling, so the exact list varies, but the pattern is consistent.",
+        "sources": [
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://capitalandcompute.net/blog/fix-ai-slop-design/",
+          "https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website",
+          "https://impeccable.style/slop"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Beware 'second-wave' slop: when the purple default is banned, AI falls back to warm cream with a terracotta accent, or near-black with a single neon/acid-green highlight, plus broadsheet styling (hairline rules, zero radius). Derive the palette from the business (logo, truck colours, safety signage) instead of swapping one default for another.",
+        "type": "avoid",
+        "why": "Reported in slop-critique guides; swapping a single colour or font just moves the model to its next default. A 4-6 colour palette with named roles is the suggested fix.",
+        "sources": [
+          "https://capitalandcompute.net/blog/fix-ai-slop-design/",
+          "https://impeccable.style/slop"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Avoid slop in copy and decoration too: invented stats ('10,000% ROI', fake counts), filler like 'Elevate your experience', generic 'Get Started' buttons, eyebrow all-caps labels over every heading, 01/02/03 numbering on non-sequences, and count-up stat animations. Use button labels that say what happens ('Call (555) ...', 'Get a free quote') and only numbers the friend can actually back up.",
+        "type": "avoid",
+        "why": "Fabricated or unsourceable numbers undermine trust faster than any style fix; these decorations recur regardless of subject, which is what makes them read as machine-made.",
+        "sources": [
+          "https://capitalandcompute.net/blog/fix-ai-slop-design/",
+          "https://www.925studios.co/blog/ai-slop-design-tells"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Put credentials in the first screen as a visible trust bar next to the main button: licence number, insured/bonded, WSIB/WCB or workers' comp where relevant, manufacturer certifications (e.g. EV charger, Generac, Tesla installer), years in business, and a Google rating with review count. Sarasota Alarm & Electric stacks three badges (dealer status, chamber membership, licence number); VT-Tech uses a trust bar beside Book Now.",
+        "type": "do",
+        "why": "Customers can't judge workmanship but can judge licensing and insurance, so leading with them reads as legit. Some jurisdictions require the licence number in advertising, which includes websites; check Canadian provincial and US state rules.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://webolutionsmarketingagency.com/blog/web-design-usability/construction-home-improvement-websites-that-build-trust/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Hero formula: one plain headline saying who you are, what you do and where (e.g. 'Your Go-To Electrician in [Region]'), a proof line (family-owned since X, 5-star rating), one primary call-to-action plus phone number, over a real photo. The visitor should know in about five seconds that you serve their town. Pick one primary CTA per page.",
+        "type": "do",
+        "why": "Recurs across Scorpion, Hook, and Simpro guidance; Corley, Knee's (family-owned since 1971) and Moss Power (est. 1980) are cited examples. Homeowners are checking for local, proven, responsive rather than admiring design.",
+        "sources": [
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://hookagency.com/blog/contractor-website-design-trends-2026/",
+          "https://www.simprogroup.com/blog/electrical-business-websites"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Make the phone number the hero of the header: large, click-to-call, sticky on mobile, repeated at the foot of each key page. Carolina Home Electrical uses the phone number itself as the nav button; Line/Load Electric stacks three orange icon buttons for email, booking and phone. Offer a short form (name, number, brief message) for after-hours visitors.",
+        "type": "do",
+        "why": "Mobile-first, large tap targets and click-to-call are the most consistent layout rules; many emergency electrical searches happen on phones.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://hookagency.com/blog/contractor-website-design-trends-2026/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Colour: electrical trade sites commonly use yellow/black (safety signage), red/blue, and blue/white. Blue-and-white and yellow can look good but are the genre default, so differentiate by using one disciplined accent against neutral dark/white with strong contrast, taken from the friend's logo and truck, not a stock palette. Examples: Sarasota's bold yellow hero, Express Electrical's red-yellow-blue, Lighthouse and NuBlue blue-white.",
+        "type": "insight",
+        "why": "Vendor listicles praise these palettes, but no source studies trade colour in depth. 2026 trend pieces mention near-black backgrounds making a bright accent stand out and soft off-white replacing pure white. This is partly inference.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://www.servicetitan.com/blog/electrician-websites",
+          "https://barnimages.com/blog/tips/web-design-trends/",
+          "https://www.controlf5.in/?p=69113"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Typography: choose one display face with character plus one clean body face, set a real type scale with a much larger H1 than body text, and use a variable font (one file about 100-200KB versus 400-800KB for several static files) for speed. Avoid default Inter-everywhere. Bold, heavy headings suit a trades brand.",
+        "type": "do",
+        "why": "Bold oversized type and variable fonts are the cited 2026 direction, and 'font was defaulted not chosen' is the main slop tell. No trade-specific font study exists; the specific faces are a design decision for us.",
+        "sources": [
+          "https://www.designstudiouiux.com/blog/typography-trends-in-web-design-2023/",
+          "https://madegooddesigns.com/?p=40768",
+          "https://www.925studios.co/blog/ai-slop-design-tells"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Layout for services: separate Residential and Commercial (and specialty pages like EV chargers or panel upgrades) rather than one long list of dozens of services; give each a short description with a consistent set of icons or a photo. Keep nav simple (Home, Services, About, Contact, plus Reviews/Gallery/Service Areas), and avoid heavy dropdowns. Zeus Electric and AC Electric split residential/commercial/industrial at the top level.",
+        "type": "do",
+        "why": "Organising by customer intent is Simpro's takeaway; ElectricianTalk advises no dropdowns while Simpro's example uses category nav. Sources conflict, so keep the structure flat and obvious.",
+        "sources": [
+          "https://www.simprogroup.com/blog/electrical-business-websites",
+          "https://iecrm.org/best-website-practices-for-electricians-from-electriciantalk-com/",
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Dated or cheap-template signs: stock imagery, generic template layouts, long walls of text, vague service lists, desktop-first design, auto-rotating hero sliders and pop-up chat widgets, a visible builder logo/free-plan branding, and a look that 'still looks like 2018'. The remedy is swapping something generic for something real, not necessarily a full redesign.",
+        "type": "avoid",
+        "why": "Agency consensus; a template site can pass a visual check but fail the gut check. Hero slideshow is listed as a feature in some praised examples (Lighthouse) so treat sliders as optional, not recommended; I found no source with testing on sliders.",
+        "sources": [
+          "https://hookagency.com/blog/contractor-website-design-trends-2026/",
+          "https://webolutionsmarketingagency.com/blog/web-design-usability/construction-home-improvement-websites-that-build-trust/",
+          "https://yellowdogllc.com/?p=5342"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Use motion sparingly: at most one deliberate moment (e.g. a hero load or a sticky-header change) and tie everything else to user actions. No same-fade-up on every section, bounce easing or count-up stats. Useful 'motion' for a contractor is a short crew or job video and before/after images, not scroll effects.",
+        "type": "do",
+        "why": "Uniform animation is a named slop tell; the Hook trend piece suggests only video walkthroughs and tip reels, not scroll animation. Performance matters: most mobile sites fail Core Web Vitals, with images the usual slowest element.",
+        "sources": [
+          "https://capitalandcompute.net/blog/fix-ai-slop-design/",
+          "https://hookagency.com/blog/contractor-website-design-trends-2026/",
+          "https://wbcomdesigns.com/top-notch-electrician-services-online/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Dark mode and dark heroes: no source recommends dark mode for contractor sites. A dark hero with glowing accents is a flagged AI default, so if using dark sections, make them purposeful (e.g. over a night-lit home photo like Good Normand Electric's, or a dark hero tied to the logo like Star Communications) and keep a light, high-contrast body for readability.",
+        "type": "insight",
+        "why": "Home-service visitors are mostly on phones in a hurry; the slop critiques call out dark-with-glow, while trend pieces note black backgrounds can boost accent visibility. Treat as a judgement call.",
+        "sources": [
+          "https://impeccable.style/slop",
+          "https://barnimages.com/blog/tips/web-design-trends/",
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Logo treatment: show the logo clearly in the header (a circular badge over a fleet photo at Lightning Fast Electric; tagline between logo and nav at Good Normand and L&K Electric) and echo it on trucks and in the hero. Readable branding over the photo with no heavy overlay (Alpine Electric, Electrical Bzzz) looks more confident than text on a darkened wash.",
+        "type": "do",
+        "why": "Examples are from a vendor listicle; consistency between truck, logo and site reads as a real operating business.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Show the service area explicitly: a list of towns and a map with pinpoints, plus the town name in headings and image alt text ('[Company], [City]'). This makes 'local' visible in two seconds and helps local search.",
+        "type": "do",
+        "why": "Recommended by Hook, Scorpion and Webolutions; a low-effort local trust cue that also avoids the 'could be anywhere' feel of templates.",
+        "sources": [
+          "https://hookagency.com/blog/contractor-website-design-trends-2026/",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://webolutionsmarketingagency.com/blog/web-design-usability/construction-home-improvement-websites-that-build-trust/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Put real reviews on the homepage with names and towns (and photos where possible), plus a Google rating badge and review count; add a gallery of before/after and recent work. Wording should be human and plain, not jargon. Helping Hands Electric advertises 5 stars with 650+ Google reviews; The Happy Outlet rotates reviews on its home page.",
+        "type": "do",
+        "why": "Homeowners look for evidence you have done this exact job; named reviews and job galleries supply it. Only show a rating and counts that exist and can be verified.",
+        "sources": [
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://www.servicetitan.com/blog/electrician-websites",
+          "https://contractorplus.app/blog/contractor-websites-importance"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Basic legitimacy cues the site must carry: full business name, phone, street address or clear service area, licence number, and a clearly visible email. Consumer-protection pages say to verify licence numbers with the state or provincial board, so make the number easy to look up (Canada: provincial authority such as ESA in Ontario; US: state licensing board).",
+        "type": "do",
+        "why": "A website alone isn't proof of legitimacy, and scanner tools treat missing phone/address as a risk factor; showing a verifiable licence turns the site into a trust asset. Canada-specific licensing wording varies by province and needs checking with the friend.",
+        "sources": [
+          "https://esasafe.com/consumer-protection/identifying-an-unlicensed-electrical-contractor/",
+          "https://texascooppower.com/beware-of-contractor-scams/",
+          "https://www.cableorganizer.com/articles/how-to-find-licensed-electrical-contractor.html"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Model sites worth studying from the roundup lists: Rougeot Electric (own bucket truck as hero, legible decal and phone, experience claim and review badge), Check Electric (logo-wrapped pickup on a residential street), Casey's Electric (clean uncluttered hero with bold strapline), Browns Electrical (crew's own solar install photo), Line/Load Electric (panel-work photo with stacked orange contact buttons). All lean on their own trucks, crews and work as the visual identity.",
+        "type": "insight",
+        "why": "Descriptions come from vendor listicles, not my own visual review; I did not visit the live sites. Verify before copying anything.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://www.servicetitan.com/blog/electrician-websites"
+        ],
+        "confidence": "low"
+      }
+    ]
+  },
+  {
+    "angle": "ai-slop",
+    "summary": "Research on AI slop and template tells, aimed at a small electrical contractor site. Caveat: nearly all sources are design-agency or tool-vendor blogs, so the findings are opinion that agrees across sources, not measured studies. The few stats cited (BrightLocal, Clutch, NN/g, SFU) were relayed secondhand through those blogs and I did not check them against the originals. No Reddit or forum threads came back from search; \"designer discussion\" evidence here is blog roundups only. I found no direct evidence on AI-generated imagery on contractor sites. That point is inferred from the stock-photo research. Licensing and insurance display rules for ESA/WSIB or US states were not verified. Check the regulators before writing the wording.",
+    "findings": [
+      {
+        "finding": "Do not use a purple/indigo-to-blue gradient hero with centered white headline, two buttons and a soft glow. It is the single most recognised AI look. For an electrician, build the palette from real things: the truck or logo colour, safety yellow or orange against a deep neutral, or a single anchor colour with one sharp accent.",
+        "type": "avoid",
+        "why": "Multiple sources name this as the top tell. Cause: Tailwind UI demos used indigo-500 buttons, the web copied them, and AI models reproduce the median of that training data. Tailwind's creator publicly apologised for it in Aug 2025.",
+        "sources": [
+          "https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website",
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Do not swap one default for another. The 2026 replacement tell is a cream background, serif display font and sage-green accents. Pick the look from the friend's real brand (truck lettering, logo, uniforms, job-site signage) rather than from a trending aesthetic.",
+        "type": "avoid",
+        "why": "One playbook notes the 2024 tell was dark purple-blue and the 2026 tell is cream, serif and sage, and warns that trading one default for another does not fix the problem.",
+        "sources": [
+          "https://claudecodehq.com/playbooks/unslop-ui"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Avoid Inter (also Plus Jakarta Sans, Geist, Roboto, Arial) as the only typeface. Pair one distinctive, sturdy display face (a condensed grotesque or slab fits trades work) with a plain body face at weight 400. Keep hero lines short and body lines under about 75 characters.",
+        "type": "do",
+        "why": "Single-font Inter pages are repeatedly called 'a template page'. A detection checklist flags Inter/Jakarta/Geist display, semibold body text and over-long hero lines.",
+        "sources": [
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design",
+          "https://codemyspec.com/blog/vibe-coded-websites-look-the-same"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Break the three-equal-rounded-cards-with-line-icons grid. List services (panel upgrades, EV charger installs, troubleshooting, pot lights, generators) as an asymmetric list, a table, or rows with a real job photo, not icon-in-a-circle cards. Also drop the same big corner radius and soft shadow on every element; use one restrained radius scale.",
+        "type": "avoid",
+        "why": "Three identical rounded cards with a centred icon, uniform 16-24px radii, shadow-border-tint stacking and equal section padding are all listed as slop tells. Uniform softness flattens hierarchy.",
+        "sources": [
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://noqta.tn/en/blog/ai-design-slop-overused-ui-patterns-fix-2026",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Avoid the standard section order (hero, features, social proof, pricing, FAQ, footer) repeated identically, plus pill badges above the headline, 'Live'/'New' badges with pulsing dots, gradient borders, gradient buttons, trailing arrows on CTAs ('Get started ->'), wide-tracked all-caps eyebrow labels, and thick one-sided coloured card borders. Use a plain solid CTA that names the action, e.g. 'Call Dave: 250-555-0123' or 'Request a quote'.",
+        "type": "avoid",
+        "why": "These micro-patterns are listed across several tell catalogues as identifiers of generated UI; sites converge because decisions are left to the model's most common patterns.",
+        "sources": [
+          "https://noqta.tn/en/blog/ai-design-slop-overused-ui-patterns-fix-2026",
+          "https://codemyspec.com/blog/vibe-coded-websites-look-the-same",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "No fake stats counters or round invented numbers (10,000+ happy customers, 99.9% satisfaction, 47% savings). Use true, checkable specifics: licence number, years in business, number of jobs only if actually counted, a real Google rating with the live review count, the service area by named towns.",
+        "type": "avoid",
+        "why": "Round stats with no traceable source are on the slop detection list. Contractor-trust writers say one fake-looking element makes visitors doubt reviews, credentials and experience too.",
+        "sources": [
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design",
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Banish filler verbs and AI-cliche vocabulary: elevate, unlock, seamless, leverage, robust, streamline, supercharge, empower, frictionless, cutting-edge, 'In today's fast-paced world'. Write what an electrician would say out loud: 'We replace old fuse panels with new 200-amp panels, pull the permit, and book the ESA inspection.'",
+        "type": "avoid",
+        "why": "Marketing and style sources name these exact words as default AI phrasing and overused jargon. One piece advises asking for wording 'a colleague would say out loud'. Caveat: no source measured word frequency, and 'unlock' was not confirmed by any source I found.",
+        "sources": [
+          "https://www.kalungi.com/blog/prompt-ai-for-better-marketing-copy",
+          "https://www.success.com/?p=78529",
+          "https://www.securityinfowatch.com/integrators/article/55276852/editors-note-a-seamless-removal",
+          "https://alexanderweichart.de/7_Agent/skills/write-in-my-voice/references/anti-ai-writing"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Watch the rhythm of the prose, not just the words: em-dash-heavy sentences, rule-of-three lists ('safe, reliable, professional'), short clipped punchy fragments, and vague claims that could describe any company. Removing dashes alone does not fix it. Run the swap test: if a competitor's name could replace the friend's and nobody would notice, rewrite with specifics (town names, job types, response times, the owner's name).",
+        "type": "do",
+        "why": "Columns and style guides list em dashes and the rule of three as AI tics; one writer notes the underlying rhythm remains after stripping dashes. The logo/competitor swap test is a widely repeated practical check. All opinion-based.",
+        "sources": [
+          "https://levelup.gitconnected.com/why-ai-lovesem-dashes-and-why-almost-every-explanation-is-wrong-7eb0577919aa",
+          "https://alexanderweichart.de/7_Agent/skills/write-in-my-voice/references/anti-ai-writing",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Use real photos of the actual owner, crew, van and finished jobs (panels, before/afters, work in progress), taken on a phone if necessary, and replace any stock hero or fake team photo first. Take roughly three photos before and three after each job and get the homeowner's consent. Stock is only acceptable for blog illustrations or textures, or as a short-term placeholder.",
+        "type": "do",
+        "why": "The most consistent contractor-specific finding. Homeowners spot stock as generic; one fake element casts doubt on everything else. Backing is mostly agency opinion; the article cites a SIGCHI paper on contextually credible photos and a Wiley authenticity review that I did not verify. A BrightLocal figure (46% trust for genuine owner photos vs 33% for generic) came secondhand and is unchecked.",
+        "sources": [
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://hookagency.com/blog/contractor-photo-shoot-ideas/",
+          "https://cubecreative.design/blog/pest-control-marketing/website-photos-lose-leads",
+          "https://pipelineon.com/blog/website-photos-stock-vs-real/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not use AI-generated photos of electricians, vans, panels or houses. If any slips in, check hands, wiring that does not connect to anything, panel labels, truck lettering and tool text. Best policy: no generated imagery of the work or the people.",
+        "type": "avoid",
+        "why": "I found no direct source on AI imagery on contractor sites; this is an inference. The stock-photo evidence says polished, non-contextual images fail to build trust, and the homeowners checking Google reviews and Facebook groups will notice a mismatch between site imagery and real work. Garbled text and anatomy errors are the common general tells but were not confirmed in my sources.",
+        "sources": [
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://hookagency.com/blog/how-homeowners-actually-research-contractors-in-2026/"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Testimonials: use real, named customers (first name plus neighbourhood or town, job type), ideally with a link to or embed of the actual Google review, and keep some detail and a few non-perfect reviews. Never use placeholder names (John Doe, Sarah Johnson), stock headshots, or an unsourced wall of 5-star one-liners.",
+        "type": "do",
+        "why": "Placeholder names are on slop checklists. An Omnisend survey write-up advises fewer detailed, specific, even mixed reviews over hundreds of generic five-stars, and external platforms to reduce bias. A study cited in the results found fake reviews scored higher on trust than real ones, so generic polish is not a safe signal. A vendor figure that about 90% assume testimonials are made up is untraced.",
+        "sources": [
+          "https://www.digitalcommerce360.com/2026/04/08/omnisend-report-ai-slop-fake-trust-online-reviews/",
+          "https://unbounce.com/landing-pages/why-people-dont-trust-your-landing-page-testimonials/",
+          "https://brobible.com/culture/article/fake-reviews-doctors-rate-higher-research/",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Make the verifiable credentials visible on every page (header or footer): licence number linked to the regulator's lookup where possible, 'Licensed & insured' with the real insurer or coverage level stated, and an address or service area. Canada example: Ontario ESA licence (ECRA/ESA) and WSIB clearance; other provinces and US states have their own licensing bodies and numbers. Verify the exact wording and any rules with the regulator before publishing.",
+        "type": "do",
+        "why": "Electrician-site guides agree on showing licence number in header/footer and linking to verification. A vendor audit claiming 56% hide their licence number is unverified. ESA says companies must register with WSIB; no source established a legal duty to display this on a website. I could not fetch the otrucking licensing guide (403).",
+        "sources": [
+          "https://biziq.com/blog/anatomy-of-a-high-converting-electrician-website-design-usability-best-practices/",
+          "https://otrucking.com/resources/web-guides/electrician-website-that-proves-safety-and-licensing/",
+          "https://esasafe.com/contractor-licensing-master-electricians/application-form/",
+          "https://mapletree.studio/blog/websites-for-electricians-what-actually-works-2025/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Homeowners decide fast and from the phone. Make the first screen show the business name, town, a tap-to-call number and a short quote form, load fast on mobile, and give a price range or typical-job price where the friend is willing. Reply to leads quickly.",
+        "type": "do",
+        "why": "A 2026 agency article cites Clutch 2025 (83% judge credibility in under 20 seconds, 87% have left a site for seeming untrustworthy) and BrightLocal (reviews widely read; many only consider 4.5 stars or better). It lists slow mobile load, stock photos, generic 'family-owned' copy, no pricing and old reviews as distrust drivers. Response-speed stats (78% buy from the first responder) are from the same secondhand article.",
+        "sources": [
+          "https://hookagency.com/blog/how-homeowners-actually-research-contractors-in-2026/",
+          "https://hookagency.com/blog/what-makes-a-good-business-contractor-website/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not rely on off-the-shelf templates or AI site builders for the final look. A template that looks cheaper than the contractor's pricing hurts trust; build or heavily customise the layout, and write the design rules once (colours, fonts, radius, spacing, tone) so every page stays consistent.",
+        "type": "avoid",
+        "why": "The 2026 homeowner-research article names template designs that look cheaper than the contractor's pricing as a distrust driver. Slop sources say drift happens because design decisions are left open and not carried between pages; the fix is a single written token/design file.",
+        "sources": [
+          "https://hookagency.com/blog/how-homeowners-actually-research-contractors-in-2026/",
+          "https://codemyspec.com/blog/vibe-coded-websites-look-the-same",
+          "https://noqta.tn/en/blog/ai-design-slop-overused-ui-patterns-fix-2026"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "If AI tools help build the site, constrain them: name a specific reference aesthetic (for example hand-painted trade signage, utility-company or switchgear labelling), set exact fonts and CSS colour variables, list what to avoid, ask for several directions, then review the draft as a first pass. Also check the functional states AI often skips: form validation, error messages, focus outlines, accessibility, and no leftover lorem ipsum.",
+        "type": "do",
+        "why": "Vague prompts produce the average of the training data. Sources recommend specifying dimensions, naming aesthetics, excluding defaults and feeding references, and note AI output misses validation, error states and accessibility.",
+        "sources": [
+          "https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website",
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Make it feel hand-made through specifics only the friend has: the owner's face and story, named towns and neighbourhoods served, the actual jobs (old knob-and-tube replacements, panel upgrades, hot tub circuits), real van and licence plate-free photos, and a direct phone number and email. Use motion only where it carries information; skip drifting blobs, shimmer, and the same hover effect on everything.",
+        "type": "do",
+        "why": "Tell lists flag purposeless motion and generic content; contractor sources recommend real owner, crew and local-neighbourhood photos and a real story. This synthesises the sources rather than quoting any single tested method.",
+        "sources": [
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design",
+          "https://hookagency.com/blog/about-us-website-pages/",
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not put emoji in headings or use decorative sparkles/rockets as icons. Use a small custom or purpose-chosen icon set (breaker, outlet, panel) or no icons at all.",
+        "type": "avoid",
+        "why": "Decorative emoji and default thin-line icon sets that could illustrate any product are explicit entries in the tell lists.",
+        "sources": [
+          "https://github.com/Laith0003/ux-skill/wiki/How-to-detect-AI-slop-in-your-design",
+          "https://www.925studios.co/blog/ai-slop-design-tells",
+          "https://skillselion.com/skills/nutlope/hallmark"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  {
+    "angle": "copy",
+    "findings": [
+      {
+        "finding": "Write the hero headline as service + city, not a slogan. Example pattern: 'Electrical Panel Upgrades in [City]' or 'Licensed Electrician in [City], [Owner name] and crew'. Put a click-to-call button (or a form of 2 fields max) beside it.",
+        "type": "do",
+        "why": "Several electrician-specific guides agree that visitors decide in seconds whether they are in the right place, and a vague company-overview headline is listed as the weak version. Caveat: these are agency/vendor sources, not controlled tests.",
+        "sources": [
+          "https://biziq.com/blog/how-to-structure-and-write-localized-service-pages-for-your-electrical-business/",
+          "https://www.housecallpro.com/resources/electrician-websites/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Put a trust strip directly under the hero, before any service description: licence number, 'licensed, bonded/insured' (US) or licence + WSIB/liability coverage (Canada), star rating with review count, emergency availability. Repeat the licence number in header and footer too.",
+        "type": "do",
+        "why": "Under 15% of visitors scroll to the footer (Baymard, as cited by Hook Agency), so footer-only credentials are mostly missed. BizIQ's recommended section order puts the trust strip right after the hero.",
+        "sources": [
+          "https://hookagency.com/blog/about-us-website-pages/",
+          "https://biziq.com/blog/how-to-structure-and-write-localized-service-pages-for-your-electrical-business/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Turn credentials from claims into checkable evidence. Weak: 'Licensed and insured.' Strong: 'Licence #12345. Look it up on the [state board / ESA] site. Proof of insurance on request.' Link to the regulator's lookup tool.",
+        "type": "do",
+        "why": "'Licensed and insured' is so common it carries almost no weight; making verification easy converts a claim into proof. Hook Agency makes this exact point and gives this weak/strong pair (the strong example is the author's own illustration).",
+        "sources": [
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Canada/Ontario: the Electrical Safety Authority (ESA) requires the Licensed Electrical Contractor (ECRA/ESA) number to appear on the contractor's website, plus invoices, contracts, ads and vehicles. It is a 7-digit number; vehicles need it at least 1 inch high prefixed 'ECRA/ESA Lic'. An OCOT trade certification number is not a contractor licence and must not stand in for it. Other provinces (BC, Alberta, Quebec) and US states have their own rules and were not checked; confirm the friend's jurisdiction before launch.",
+        "type": "do",
+        "why": "Non-compliance is a legal issue, not just a trust issue, and ESA's own lookup tool is how homeowners verify. Showing the number correctly is both a legal requirement and a strong trust signal.",
+        "sources": [
+          "https://esasafe.com/contractors/display-your-licence/",
+          "https://esasafe.com/contractor-licensing-master-electricians/display-ecra-esa-licence/",
+          "https://esasafe.com/poweryourlife/licensed-electrical-contractor-or-certified-electrician/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Publish price ranges and what moves them. Weak: 'Call for a free quote.' Better: 'A 200-amp panel upgrade typically runs $X to $Y; your exact price is confirmed on site before work starts.' Break it into tiers (e.g. 100A swap, 200A upgrade, 400A/complex), list the 3-5 factors that change the price (service entrance, panel relocation, utility coordination, permits/inspection), and use '+' on the open-ended high end.",
+        "type": "do",
+        "why": "Hook Agency says hidden pricing reads as evasion and people move on rather than call. A candid agency cost page is a usable model for structure. Use the friend's own real local numbers: cost-guide figures found online varied wildly ($1,800 to $7,500 for the same job) and several came from low-quality content sites.",
+        "sources": [
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/",
+          "https://alwaysdobetterllc.com/panel-upgrade-cost/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Include a 'when you don't need this' section on service pages (e.g. panel upgrade: open breaker slots, one added circuit, or a subpanel may be enough; here is what does require an upgrade, such as EV charger or heat pump load). Also say that a quote without permits is a red flag.",
+        "type": "do",
+        "why": "Arguing against unnecessary spend is one of the strongest honesty signals and sets the owner apart from upsell-heavy competitors. Taken from a candid cost-page example (written by an SEO agency, so the numbers are its own).",
+        "sources": [
+          "https://alwaysdobetterllc.com/panel-upgrade-cost/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Make local specificity real, not a city name repeated. Name neighbourhoods and streets in job write-ups, name the local permit office/inspection authority the crew actually uses, and mention real regional conditions (older housing stock, coastal moisture, winter freezes, heat-pump/EV load growth). Weak: city name stuffed through the text. Strong: 'Replaced a 60A fuse panel in a 1960s [neighbourhood] bungalow, permit pulled with [city].'",
+        "type": "do",
+        "why": "BizIQ's strong-vs-weak table contrasts a repeated city name with named neighbourhoods, permit offices and regional conditions. Local Falcon likewise recommends place-based detail (codes, weather, seasonal problems) to keep local trust.",
+        "sources": [
+          "https://biziq.com/blog/how-to-structure-and-write-localized-service-pages-for-your-electrical-business/",
+          "https://www.localfalcon.com/blog/authenticity-in-the-ai-era-how-local-brands-can-maintain-trust-and-authority"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Do not mass-produce city pages by swapping the city name into one template. Only create a separate area page if there is real content for it (actual jobs, local permits, housing stock). Otherwise use one honest service-area section listing towns served.",
+        "type": "avoid",
+        "why": "BizIQ calls this 'doorway pages' and says search engines penalize thin template pages and city-name stuffing. It is also a classic mark of low-effort or AI-generated sites.",
+        "sources": [
+          "https://biziq.com/blog/how-to-structure-and-write-localized-service-pages-for-your-electrical-business/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Use real photos of the owner, crew, branded van and finished work; a phone photo of the crew at a finished job beats a studio headshot or stock photo. Make sure the van and uniforms match what the site shows.",
+        "type": "do",
+        "why": "Hook Agency argues homeowners recognise stock imagery and start doubting everything else, and that a polished site followed by an unmarked truck or street-clothes crew breaks trust quickly. Photo-lift statistics (e.g. '35% better conversion') circulating online are secondhand and unverified, so rely on the logic rather than the numbers.",
+        "sources": [
+          "https://hookagency.com/blog/about-us-website-pages/",
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/",
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Owner-operator About page structure: (1) real photo of owner/crew, (2) licence and credentials near top, (3) plain service area, (4) one or two honest sentences on why the owner started the business, (5) two or three specific reviews on the page, (6) a phone number or form as the closing next step. Put the founding year mid-page and tie it to why experience matters to the homeowner's problem. Keep it short; skip walls of founding-story text.",
+        "type": "do",
+        "why": "This is Hook Agency's six-part order, 'ordered by what homeowners look for first'. Fine Homebuilding separately advises a dedicated 'Meet the Owner' page for deeper detail. About pages that end on a values statement with no next step are listed as the weak pattern.",
+        "sources": [
+          "https://hookagency.com/blog/about-us-website-pages/",
+          "https://www.finehomebuilding.com/2018/08/21/why-you-need-a-meet-the-owner-page-on-your-website"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Replace values-speak with testable commitments. Weak: 'We are committed to excellence in all we do.' / 'greater metropolitan area' / 'integrity and excellence since 2009'. Strong: 'We answer the phone 24/7, including holidays.' / 'We serve homeowners across [named towns].' / 'Your tech arrives between 1 and 3 PM; we text when they are on the way.' / 'We reply within 15 minutes in business hours.'",
+        "type": "do",
+        "why": "Specificity reads as competence and vagueness reads as evasion (Hook Agency). The same article recommends a morning-of confirmation text, an on-the-way text and a job-done summary, and the site can promise these. Only promise what the friend will actually do.",
+        "sources": [
+          "https://hookagency.com/blog/about-us-website-pages/",
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Strip the known AI-copy tells: words like 'seamless', 'leverage', 'unlock', 'empower', 'cutting-edge', filler openers, generic superlatives, and paragraphs all the same length. Example of weak: 'We offer high-quality solutions for your needs.' Replace with a concrete claim, a number, a place or a named job. Have the owner read all copy aloud and cut anything he would not say to a customer at the door.",
+        "type": "avoid",
+        "why": "Practitioner audit checklists name these phrases and note unedited AI output lacks personality and lived experience. Note: the word lists are opinion, not research, and 'elevate' was not confirmed in the sources found.",
+        "sources": [
+          "https://www.pravinkumar.co/blog/website-copy-authentic-voice-not-ai-2026",
+          "https://www.b12.io/resource-center/ai-thought-leadership/do-ai-sites-dilute-brand-authority"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Service page structure: H1 with service + city, trust strip, plain explanation, local proof (reviews naming a neighbourhood, permit/code references), credentials/affiliations, FAQ, closing call to action. Match copy style to urgency: short problem-agitate-solve with the phone number repeated for emergencies (sparking outlets, outages); longer problem-promise-proof-proposal with compliance details and a clear estimate process for planned work (panels, rewiring, EV chargers).",
+        "type": "do",
+        "why": "BizIQ lays out this order and the two frameworks. Give a service its own page only when customers search for it by a distinct name or it has different scope, pricing or proof (ShiftFlow); avoid a 12-bullet homepage list as the only treatment of services.",
+        "sources": [
+          "https://biziq.com/blog/how-to-structure-and-write-localized-service-pages-for-your-electrical-business/",
+          "https://www.shiftflow.app/playbook/what-pages-should-a-contractor-website-have"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "How much content is enough: roughly 5-8 pages to start (home, about, contact/quote, 3-5 core service pages). Service pages around 800-1,200 words where there is real content to say (guidance ranges from 500 to 1,500 depending on the trade), homepage about 300-600 words. Do not pad to hit a count.",
+        "type": "insight",
+        "why": "Sources agree there is no official standard. Surfer SEO says 5-10 pages is enough for local businesses, and ShiftFlow gives the 5-8 page starting set. Word counts come from vendor blogs (Engage Web, MarketKeep) and are rules of thumb, not search-engine requirements.",
+        "sources": [
+          "https://www.shiftflow.app/playbook/what-pages-should-a-contractor-website-have",
+          "https://surferseo.com/blog/how-many-pages-does-a-website-need/",
+          "https://www.engageweb.co.uk/blog/how-much-content-should-a-webpage-have"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Project write-ups: use a repeatable case-study format of title with neighbourhood, the problem (what the homeowner or inspector found), before photo, what was done (panel size, circuits, permit, inspection passed), after photo, a short client quote, then a call to action. Use real phone photos of real jobs with short, direct text.",
+        "type": "do",
+        "why": "No standard template was found, so this format is a synthesis of what electrician guides recommend (before/after photos, short job descriptions, testimonials, service-area listing) rather than a single source's tested layout. Treat as a sensible starting structure.",
+        "sources": [
+          "https://www.servicetitan.com/blog/electrician-websites",
+          "https://www.simprogroup.com/blog/electrical-business-websites"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "FAQ content should answer the questions that make homeowners hesitate, with direct local answers: how to verify the licence, whether a permit and inspection are included, what is in the quote, what happens with aluminum wiring or knob-and-tube. For example, Ontario's ESA says knob-and-tube can stay if on a 15A breaker or fuse, not overloaded and in good visible condition, so 'it all must be ripped out' is a myth, though some insurers refuse older-wiring homes. Answer honestly, including when you would not recommend the work.",
+        "type": "do",
+        "why": "Honest, specific answers show competence. ESA guidance and an electrical contractor's aluminum-wiring FAQ give accurate material to build from. I did not find a general 'how to vet an electrician' homeowner FAQ, so write those answers from the friend's real practice; check US equivalents (NEC, local AHJ) separately.",
+        "sources": [
+          "https://esasafe.com/contractors/podcast/episode-14-knob-and-tube-wiring/",
+          "https://mrelectric.com/frequently-asked-questions",
+          "https://www.ESAsafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Flash_Notices/22-16-FL.pdf"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Show reviews with substance: put 2-3 specific quotes on the home and service pages (naming the neighbourhood and the job), keep a recent flow of reviews, and have the owner reply to them in his own words, not templates. Note this is US consumer data; no Canadian equivalent was found.",
+        "type": "do",
+        "why": "BrightLocal 2026 (1,002 US adults, Feb 2026): 41% always read reviews, 31% only use businesses rated 4.5+, 74% look for reviews from the last three months, 80% prefer businesses that reply to all reviews, and 50% are put off by generic or templated replies. Most people also check websites and other sites for reassurance after reviews, so the site copy has to hold up.",
+        "sources": [
+          "https://www.brightlocal.com/research/local-consumer-review-survey/",
+          "https://www.pinmeto.com/news/brightlocal-local-consumer-review-survey-2026/",
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Evidence limits to keep in mind: nearly all sources found are contractor-marketing agencies with a commercial interest, and no Reddit or forum threads from homeowners came up in search. Claimed lifts (like '10% to 90% conversion from one word') are anecdotes. Consider a follow-up pass on homeowner forums (r/electricians, r/HomeImprovement, r/askTO, RedFlagDeals) for first-hand distrust signals, and on non-Ontario Canadian licensing.",
+        "type": "insight",
+        "why": "Being honest about source quality prevents over-trusting precise statistics. The recurring advice (specific, verifiable, local, real photos, visible pricing) is consistent across independent sources, so it is the safer part to rely on.",
+        "sources": [
+          "https://hookagency.com/blog/why-homeowners-dont-trust-you/",
+          "https://www.brightlocal.com/research/local-consumer-review-survey/"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "summary": "Across electrician and home-services sources, credible contractor copy is specific, local and checkable: service + city headlines, licence numbers shown up top and linked to the regulator's lookup, published price ranges with what moves them, named neighbourhoods and permit offices, real crew and job photos, testable promises instead of values-speak, and a short honest owner story ending in a clear call to action. Avoid template city pages and AI-sounding filler. Ontario law requires the ECRA/ESA contractor number on the website; other provinces and US states were not checked. Sources are mostly agency blogs, with no homeowner forum threads surfaced, so the numbers are rules of thumb and the recurring qualitative advice is the more reliable part."
+  },
+  {
+    "angle": "conversion",
+    "findings": [
+      {
+        "finding": "Pin a tappable phone number in the header on every screen size and add a sticky Call button on mobile. Use a real tel: link and test on an actual phone that tapping dials rather than just copying the number. Label it for the work, e.g. 'Call now, 24/7 emergency' vs 'Get a free estimate'.",
+        "type": "do",
+        "why": "Electrician marketing sources agree the number should be in the header on desktop and near the top on mobile, with click-to-call buttons at top and bottom of mobile screens. Phone leads are the highest-intent. Evidence is vendor consensus, not an independent study.",
+        "sources": [
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://biziq.com/blog/anatomy-of-a-high-converting-electrician-website-design-usability-best-practices/",
+          "https://www.cyberoptik.net/blog/high-converting-electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Offer both a call option and a short form on every key page, with the same primary CTA everywhere. Never make visitors guess the next step.",
+        "type": "do",
+        "why": "Scorpion lists missing or unclear next steps and hard-to-find contact info as conversion killers. A form serves after-hours browsers who will not call.",
+        "sources": [
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Keep the quote form to about 4 fields: name, phone or email (preferred contact method), job type or short description, and postal code or city. Add optional photo upload for panel or breaker photos. Do the rest of the qualifying on the callback.",
+        "type": "do",
+        "why": "Practitioner consensus is that short forms raise completion without hurting lead quality. No rigorous independent study isolates form length for trades. The often-quoted '26% lift from removing one field' and the 12-to-4-field 'doubled' case are unnamed or anecdotal, so treat them as directional and A/B test on the real site.",
+        "sources": [
+          "https://community.typeform.com/integrate-your-typeform-43/switching-from-a-12-field-form-to-a-4-question-typeform-doubled-our-client-s-lead-conversion-rate-18423",
+          "https://pipelineon.com/blog/landing-pages-dont-convert/",
+          "https://orbitforms.ai/blog/quote-request-forms-for-contractors"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Promise a specific response time you can actually keep (e.g. 'we reply within 1 business hour', and state your hours), and show the emergency or after-hours line separately and honestly. Log form timestamps and set up instant text or email alerts to the owner.",
+        "type": "do",
+        "why": "Speed to lead is the strongest-supported conversion lever. The HBR 2011 audit found firms answering within an hour were about 7x more likely to qualify the lead than those waiting one more hour, with a 42-hour average response and 23% never replying. The widely quoted '100x in 5 minutes' figure is from MIT/InsideSales 2007, is often miscredited to Harvard, and is old. Secondary-source numbers; verify originals before quoting.",
+        "sources": [
+          "https://ainora.lt/blog/lead-response-time-statistics-every-study-2026",
+          "https://leadsigma.com/resources/blog/five-minute-lead-response-stat"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Page speed is a hard requirement: target LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less (measured at the 75th percentile on real phones). Compress and properly size images, use few scripts, and test with PageSpeed Insights on throttled mobile.",
+        "type": "do",
+        "why": "These are Google's published 'good' thresholds. Google/SOASTA research found bounce probability rises 32% as load goes from 1s to 3s, and 53% of mobile visits are abandoned after 3s (2017 data, still widely cited). Vendor claims like '7% conversions per second' are unverified.",
+        "sources": [
+          "https://web.dev/articles/defining-core-web-vitals-thresholds",
+          "https://thinkwithgoogle.com/data/page-load-time-statistics",
+          "https://thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Prefer a lightweight hand-built or static site over a heavy page-builder or plugin-stacked WordPress. Field data shows large differences by platform.",
+        "type": "insight",
+        "why": "HTTP Archive and Search Engine Journal data: mobile Core Web Vitals pass rates in 2025-26 were roughly Wix 73-80%, Squarespace 69-70%, versus about 44% for self-hosted WordPress in mid/late 2025. Methodologies differ across sources, so compare directionally. A lean static build should beat all of them.",
+        "sources": [
+          "https://www.searchenginejournal.com/wordpress-versus-everyone-the-top-cms-for-core-web-vitals/555746/",
+          "https://webhosting.today/2026/08/12/googles-field-data-ranks-the-platforms-behind-live-sites-by-speed-and-the-gap-is-more-than-twofold/",
+          "https://www.corewebvitals.io/core-web-vitals/wordpress-guide"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Put proof of legitimacy above the fold and near every CTA: licence number, insurance and bonding, years in business, a Google rating with a link to the real profile, real team and truck photos, warranty. In Ontario, the ECRA/ESA licence number is legally required on the website, ads and vehicles, and homeowners can look it up; in the US, show the state licence number and let people verify it with the state board.",
+        "type": "do",
+        "why": "ESA says the licence number must appear on websites and ads and treats a missing number as a warning sign. Consumer-protection guidance tells homeowners to verify the licence with the board, check insurance, and distrust businesses with no verifiable address, reviews or website. For other provinces and states, confirm local advertising-licence rules.",
+        "sources": [
+          "https://esasafe.com/contractors/display-your-licence/",
+          "https://esasafe.com/consumer-protection/electrician",
+          "https://thecraftsmanblog.com/?p=1386632",
+          "https://texaslegal.org/about-us/blog/7-red-flags-to-watch-for-when-hiring-a-home-contractor/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Show real, dated, named reviews with a link to Google, and plan to ask every customer for a review. Reply to reviews on Google. Do not fabricate testimonials or star counts.",
+        "type": "do",
+        "why": "BrightLocal 2025: 83% of consumers use Google to read reviews, 74% check at least two sites, 89% expect owner replies to good and bad reviews, and expectations on review count and recency have eased. Whitespark's separate analysis rates recency highly. Facebook is the least trusted review source.",
+        "sources": [
+          "https://www.brightlocal.com/research/local-consumer-review-survey-2025/",
+          "https://www.searchenginejournal.com/do-reviews-still-matter-study-looks-at-changing-consumer-behavior/541077/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Make the Google Business Profile the core of local SEO: choose 'Electrician' as the primary category, add service areas, link the site, and keep name, address, phone and hours identical on the profile, the site and directories. If the owner works from home, hide the address on the profile (service-area business) but never use a PO box or virtual office.",
+        "type": "do",
+        "why": "Google's help page requires service-area businesses without a storefront to hide their address, and third-party guides warn that PO boxes or virtual offices risk suspension and that duplicate profiles in one metro area can get an account suspended. Whitespark's 2026 local ranking survey (187 factors, 47 experts) groups NAP consistency, citations and mobile clicks-to-call among its ranking signals; the report's exact weights were not retrieved here.",
+        "sources": [
+          "https://support.google.com/business/answer/10514137",
+          "https://whitespark.ca/local-search-ranking-factors",
+          "https://robbenmedia.com/the-ultimate-google-business-profile-checklist-for-service-area-businesses-in-2025/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Build one real page per core service (panel upgrades, EV chargers, rewiring, emergency, etc.) and one per area actually served, with locally specific content: city names in headings, real jobs, permit and inspection notes. Avoid dozens of near-identical city pages with only the town name swapped.",
+        "type": "do",
+        "why": "Agencies recommend dedicated service and area pages. The template-city-page pattern is exactly what reads as mass-produced to both Google and homeowners. The anti-doorway-page point is general SEO knowledge, not confirmed in the sources fetched.",
+        "sources": [
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs",
+          "https://biziq.com/blog/anatomy-of-a-high-converting-electrician-website-design-usability-best-practices/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Add JSON-LD structured data using the most specific type, Electrician (a subtype of LocalBusiness), with name, address (or service area), telephone including area code, url, openingHoursSpecification, geo with 5+ decimal places, and priceRange. Only mark up content that is visible on the page, validate in the Rich Results Test, and do not put self-written reviews or ratings in the markup.",
+        "type": "do",
+        "why": "Google's LocalBusiness documentation requires address and name, lists these as recommended properties, says to use the most specific subtype, and says violations can trigger manual actions. It says aggregateRating and review markup is for sites that collect reviews about other businesses, so a contractor marking up its own reviews risks a penalty. Electrician as a schema.org subtype is general knowledge, not shown on the Google page.",
+        "sources": [
+          "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Design mobile-first and test on real phones: large tap targets, readable text without zooming, simple menu, and minimum 24x24 CSS pixel targets with spacing between adjacent buttons. Watch tiny footer icons, stacked menu links and small popup close buttons.",
+        "type": "do",
+        "why": "WCAG 2.2 criterion 2.5.8 (AA) sets the 24x24 pixel minimum. Google predominantly indexes the mobile version, so a weak mobile site hurts both ranking and calls.",
+        "sources": [
+          "https://dequeuniversity.com/rules/axe/4.8/target-size",
+          "https://boia.org/blog/understanding-target-size-under-wcag-2.2-and-how-it-affects-people-with-disabilities",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Meet WCAG 2.2 AA basics in the build: text contrast of at least 4.5:1, visible keyboard focus, labelled form fields, descriptive alt text, and semantic headings. Do not install an accessibility overlay widget as a substitute.",
+        "type": "do",
+        "why": "AA is the level regulators and complaints reference. A small-business checklist warns that one-line overlay widgets have drawn lawsuits and do not fix underlying code. The 4.5:1 ratio is from WCAG 1.4.3 and was stated from general knowledge in the search, so check the official text. Lawsuit statistics found were vendor-sourced and e-commerce heavy, so risk for a brochure site is lower but nonzero. Ontario's AODA may apply to larger organizations; confirm thresholds.",
+        "sources": [
+          "https://eseospace.com/blog/wcag-2-2-compliance-checklist-for-small-business-websites-in-2026/",
+          "https://testparty.ai/blog/wcag-2-2-us-companies-2026"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not use entry popups, full-screen overlays, newsletter modals, chatbots that cover the phone button, or autoplay video. If you want live help, use a click-to-text or call link instead of a bot.",
+        "type": "avoid",
+        "why": "Google has penalized intrusive mobile interstitials on the entry page since January 2017 (legal notices exempt). Scorpion lists cluttered layouts, slow pages and hard-to-find contact info as conversion killers. The popup guidance is 2017-era; I found no current Search Central wording and no controlled study on chatbots or autoplay in trades. The chatbot and autoplay points are judgment, not measured here.",
+        "sources": [
+          "https://www.smashingmagazine.com/2017/05/intrusive-interstitials-guidelines-avoid-google-penalty/",
+          "https://www.marketingdive.com/news/google-begins-penalizing-mobile-interstitials/433903/",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Treat the 'average contractor site converts 2-4%' numbers and most single-source conversion lifts as rough guides only. Set up call tracking and form tracking from day one and measure the real site.",
+        "type": "insight",
+        "why": "Benchmarks quoted (1-4%, 3-4%, 2-4%) come from vendor blogs with unstated methods, and the best-sourced numbers in this research are Google's speed data and review surveys. Click-to-call tracking is itself recommended by electrician marketing guides so each tap counts as a conversion.",
+        "sources": [
+          "https://www.webtonic.io/blog/electrical-services-landing-page-statistics",
+          "https://pipelineon.com/blog/landing-pages-dont-convert/",
+          "https://www.cyberoptik.net/blog/high-converting-electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "For Canadian visitors, treat a contact-form inquiry as implied consent for replies for about 6 months, record the timestamp of each submission, and keep any newsletter or promotional opt-in as a separate, unticked checkbox. Add a plain-language privacy note beside the form saying what happens to the data.",
+        "type": "do",
+        "why": "Vendor explanations of CASL say an inquiry gives a 6-month implied consent window starting at the inquiry date, and that without a record of the date you cannot rely on it. These are secondary sources, not CRTC text, and the separate unticked checkbox is the cautious reading; verify with CRTC guidance or a lawyer. US state rules on text messaging consent (TCPA) differ and were not researched here.",
+        "sources": [
+          "https://envoke.com/blog/implied-consent-casl/",
+          "https://laurentian.ca/assets/files/General-Counsel/Guide-to-compliance-with-CASL.pdf"
+        ],
+        "confidence": "low"
+      },
+      {
+        "finding": "Make the site read as a real local business, not a template: real photos of the owner, truck and finished work (panel, lighting, EV charger jobs), real address or city, spell-checked plain copy, and specific details like permit and inspection handling. Avoid stock photos of smiling models and generic copy that could belong to any trade in any city.",
+        "type": "do",
+        "why": "Consumer-protection sources name no verifiable address, no reviews or online presence, and spelling or grammar errors as warning signs; none of them directly test stock imagery, so this is a weak-evidence inference. No Reddit or forum threads on contractor website trust surfaced in this research, so this angle lacks direct homeowner voice and needs the other research angles to fill it in.",
+        "sources": [
+          "https://thecraftsmanblog.com/?p=1386632",
+          "https://texaslegal.org/about-us/blog/7-red-flags-to-watch-for-when-hiring-a-home-contractor/",
+          "https://cccu.ca/?p=1317",
+          "https://www.scorpion.co/electrical/insights/blog/verticals/electrical/how-to-design-a-high-converting-electrician-webs"
+        ],
+        "confidence": "low"
+      }
+    ],
+    "summary": "The best-supported findings are speed (Google's Core Web Vitals thresholds and 2017 bounce data), Google Business Profile and schema rules (Google's own documentation), WCAG target size, BrightLocal review behavior, the ESA requirement to show the licence number, and speed-to-lead (HBR and MIT/InsideSales, old and secondhand). Click-to-call placement, short forms, and trust signals come from vendor consensus (Scorpion, BizIQ, CyberOptik) without independent studies, so the conversion percentages are directional only. I found no Reddit or forum threads on homeowner trust, and nothing rigorous on chatbots or autoplay video. CASL and US texting consent points are from secondary sources and need checking."
+  },
+  {
+    "angle": "exemplars",
+    "summary": "Findings from 20+ pages. Method caveat: WebFetch returns page text, not screenshots. Visual claims (photo quality, layout) come from the roundup authors; the page-text checks below are my own. Several \"flaws\" could be scrape artifacts, so confirm in a browser before citing a specific business. Almost every \"best of\" list is written by a vendor or agency selling websites. The stats are weakly sourced and I flag the ones I could not trace. Main conclusion: the sites that look professional prove they are real (own crew, own van, licence number, named towns, consistent details). The ones that look cheap or AI-made fail on consistency and specificity, not on visual style. Sloppiness (mismatched phone numbers, wrong years, typos, duplicated blocks, placeholder images) is the clearest \"untrustworthy\" tell I found, and it shows up even on competent sites.",
+    "findings": [
+      {
+        "finding": "Put the licence number, insurance and a live review score in the header or first screen, not just the footer. Canada: Ontario requires the ECRA/ESA licence number on websites (BC requires the TSBC licence number on all digital advertising). US: show the state contractor licence number and link it to the state lookup.",
+        "type": "do",
+        "why": "Roundups of the best electrician sites keep this pattern: credentials appear in a bar above the nav (VT-Tech 'Licensed, Insured, EV Certified'; Sarasota Alarm & Electric stacks a licence-number badge in the hero). A 2026 contractor UX checklist says to put 'license, insurance, and live review score in the header' with a link to a state lookup. The Canadian rules make the licence number a legal requirement, so it doubles as a trust signal. The electrical-works.ca site repeats its ESA/ECRA number several times. Confirm the exact BC and Ontario wording against the regulator pages before launch, since I only ran one search on this.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://pxlpeak.com/blog/web-design/best-contractor-website-designs-2026",
+          "https://esasafe.com/contractors/display-your-licence/",
+          "https://www.technicalsafetybc.ca/regulatory-resources/codes-standards-regulations/advertising-guidelines",
+          "https://electrical-works.ca/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Use real photos of the owner, crew, van and finished jobs, and put the strongest one in the hero. Do not use stock photos for the team, projects or results.",
+        "type": "do",
+        "why": "The UENI roundup of 20 electrician sites lists this as the top recurring pattern: Browns Electrical uses its own two-person crew, Check Electric a logo-wrapped pickup, Rougeot Electric its own bucket truck with decal and phone number legible, Lightning Fast Electric a three-van fleet. Mapletree, Hook, Jobber and Zarla all say the same. Hook cites two research papers (an ACM CHI study on trust and image context; a Wiley consumer-authenticity review) but gives no sample sizes. The 68% to 51% bounce-rate drop in one ContractorTalk anecdote has no traceable source. Treat the direction as well supported and the numbers as unproven.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/",
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://mapletree.studio/blog/websites-for-electricians-what-actually-works-2025/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Professional example: Smock HVAC (Frederick, MD) is a good model for a small trades site. It has a real technician photo, 1,500+ Google reviews, a 'since 2005' family-owned claim, licence numbers in the footer, a sticky header with tap-to-call plus a 'Book Your Service' button, and place names in the photo descriptions. Its flaws are small and instructive: the hero says '1,500+' reviews while a later section says '1704', and it promotes a '24/7 Live Answering Service' while the office hours listed are 8am to 8pm.",
+        "type": "insight",
+        "why": "Fetched directly (text only). The mobile cues (sticky tap-to-call header, collapsing menu, single-column cards) match the pattern the agency roundups call out. The two inconsistencies show how easily even a polished site slips on number consistency. Pick one review count and keep it identical everywhere.",
+        "sources": [
+          "https://smockhvac.com/",
+          "https://hookagency.com/blog/hvac-websites-old/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Professional example: Rougeot Electric (Torrington, CT), Browns Electrical (Stamford, CT) and Lightning Fast Electric (San Diego) are three of the better small-electrician heroes in the UENI roundup. Each leads with its own vehicle or crew, a review badge, and a clear call to action instead of a decorative stock image.",
+        "type": "insight",
+        "why": "UENI describes each hero: Browns puts the value line on a grey panel beside the crew photo instead of over it (keeps text legible); Rougeot pairs the bucket truck with an experience claim and review badge; Lightning Fast pairs a logo badge over a fleet photo with review proof and an emergency call to action. I could not open these sites myself (the article gives no URLs), so these are the roundup author's observations, from a vendor blog.",
+        "sources": [
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Professional example: The Electrical Works (electrical-works.ca, Toronto) shows the 'trust stack' done heavily. It has an ESA/ECRA licence number repeated, WSIB and liability insurance, '40+ years', '500+ properties', 24/7 response, a 4.9 Google rating from 226 reviews, and vendor credentials (Tesla-approved installer). Its weaknesses are copy slips: the business name is written three different ways, 'Toronto' versus 'GTA' differs between hero and footer, one review entry is blank, and the headings follow a formulaic 'Trusted... Ready to Work With...' pattern.",
+        "type": "insight",
+        "why": "Direct page fetch. It is a strong Canadian model for credentials and numbers, and a reminder that repeated stat blocks and 'Request a Quote' buttons start to read like a template. Proofread name and place consistency.",
+        "sources": [
+          "https://electrical-works.ca/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Professional-leaning example with a mixed result: Smiley Electric, Vancity Electric (Vancouver), Collins Electric (Oceanside, CA) and D'Angelo Electrical (NJ) all appear in 'best of' lists. In my own page checks, Vancity showed three different phone numbers (visible, tel link and one more), a '600+' versus '579' review count, typos ('rennovation') and a repeated problem/solution block. Collins says '45 years' in the headline and '50' in the body, repeats service cards, and spells its own name two ways in the copyright line. D'Angelo's 'About' nav item links to '#'.",
+        "type": "avoid",
+        "why": "These sites sit in the 'best' roundups but would read as sloppy to a careful visitor. A mismatched phone number is the worst case, because a tap-to-call link that dials a different number than the one displayed is the kind of detail that makes a business look unreliable or fake. Treat the roundups as sources of ideas, not proof of polish. Some of what I saw may be scrape artifacts, so check live before naming any business in client-facing material.",
+        "sources": [
+          "https://www.vancityelectric.ca/",
+          "https://www.collinselectric.ca/",
+          "https://dangeloelectric.com/",
+          "https://www.getjobber.com/academy/electrical/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Dated or untrustworthy-looking example: dmhelectric-style 'letter from the president' page at 4thgenerationelectric.net. The homepage is mostly one open letter about the generator business moving to another company. The slider is a plugin with two identical slides using dummy images. The footer reads '© Copyright |' with no company or year. The header/menu repeats, and there are no photos of work, no reviews, no services list or service area. It is also listed as a model example in Jobber's roundup.",
+        "type": "avoid",
+        "why": "Direct fetch. The text-only view exaggerates the missing images, but the empty copyright line, duplicated header blocks and absence of any proof of work are real signals of a neglected site. The warm personal letter is the only strong part: a human voice is worth keeping if it sits beside photos and proof.",
+        "sources": [
+          "https://4thgenerationelectric.net/",
+          "https://www.getjobber.com/academy/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Generic or template-looking example: Casey's Electric (San Diego). Page text showed project images named 'transparent.png' with stock-style descriptions ('Exterior Of A Modern Shopping Mall At Night'), a client-logo strip repeated twice, typos ('Internation', 'Lets', 'Starbuck'), residential work missing from the nav, and a 'Your search has ended' opening line. It does have good bones: licence number in the footer, named clients (Starbucks, Sheraton, airport) and 'since 2008'.",
+        "type": "avoid",
+        "why": "Direct fetch, text only. It shows that real credentials are undercut by stock imagery, typos and cliche copy. A homeowner-focused site for a friend should not copy this: name the work you did, with the town and job type, instead of 'dependable and trustworthy electrician'.",
+        "sources": [
+          "https://www.caseyselectric.com/",
+          "https://www.servicetitan.com/blog/electrician-websites"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Generic or template-looking example: Penna Electric (Los Angeles). Page text showed a placeholder phone link (tel:123-456-7890) that does not match the displayed number, 'Call Us Today!' repeated as headings, a duplicated nav block, empty video/testimonial placeholders, an unsourced '5-star rated' line, and inconsistent geography (Orange County in the intro; Hawthorne and Redondo Beach in the footer; a 20-mile radius of Hawthorne). ServiceTitan still lists it as a good example (owner video, routing boxes for homeowners/business/contractors).",
+        "type": "avoid",
+        "why": "Direct fetch. Leftover placeholder values and contradictory service areas are classic signs of an unreviewed template or generated copy. The good idea to keep is the owner video and the audience-routing boxes.",
+        "sources": [
+          "https://pennaelectric.com/",
+          "https://www.servicetitan.com/blog/electrician-websites"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "The archetype of a generic site is the stock electrician template (Wix 'Electrician (Structured)' and its siblings Simple, Modern, Dark, Techy, Natural, Industrial). The preview copy is addressed to the person building the site ('Click edit and create your own amazing website'). It has no licence, service area, years in business, reviews or emergency info. Its wording ('amazing', 'professional', 'well-structured') would fit any trade.",
+        "type": "avoid",
+        "why": "Direct fetch of a Wix template page plus a search listing. The lesson: if a page could describe any electrician in any city, it fails. Every headline should include a town, a job type or a number only this business can claim. Do not start from a template that ships with filler text; if you use one, replace every line.",
+        "sources": [
+          "https://www.wix.com/website-template/view/html/wh-1214",
+          "https://www.wix.com/website/templates/refine/electrician"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "AI-slop tells to avoid, in order of how likely they are to appear on a trades site: interchangeable hero copy ('could belong to any business'), 'proudly serving [city]' filler, anonymous testimonials ('Sarah M.'), unsourced numbers, a purple-to-blue gradient, three emoji or icon cards with two-word titles, identical rounded cards everywhere, warped or odd-looking generated images (extra fingers, garbled text, one face on every team member), shipped placeholder text, and dead links ('href=\"#\"').",
+        "type": "avoid",
+        "why": "From a 12-tell checklist and two other practitioner posts. These are heuristics from vendors, not measured frequencies, and the sources admit AI-text detectors are unreliable. A useful test across sources: swap in a competitor's name, and if the copy still works, rewrite it. AI drafting is acceptable if a human grounds it in real services, areas and review quotes.",
+        "sources": [
+          "https://scanaislop.com/blog/ai-slop-website-examples/",
+          "https://pro-how.com/ai-slop-backlash-small-business/",
+          "https://growthguys.tech/blog/genuine-website-vs-ai-slop.html"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Fake or unverifiable proof is worse than none. Do not show badges you do not hold (BBB, manufacturer, 'Best of' awards), invented review counts, or testimonials with no surname, town or date. Pull reviews from Google (which the owner cannot edit) and link to them.",
+        "type": "avoid",
+        "why": "A 2026 contractor UX piece says a fake GAF badge is worse than none. A separate source recommends showing Google reviews because they cannot be edited, and warns against filtering out bad ones. Related: trust in reviews is falling. BrightLocal figures I found second-hand give 42% in 2025 versus 79% in 2020, and 47% saying they would not use a business with fewer than 20 reviews. I could not verify these against BrightLocal's own report, and one secondary source gave a conflicting 88%.",
+        "sources": [
+          "https://pxlpeak.com/blog/web-design/best-contractor-website-designs-2026",
+          "https://www.brightlocal.com/research/local-consumer-review-survey-2025/",
+          "https://www.housecallpro.com/resources/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Make the first screen answer three questions without scrolling on a phone: what you do, which towns you serve, and how to reach you (tap-to-call plus one quote or booking button). A full-width photo slider with no text fails this test. Name towns or a radius, not 'Covering the region'.",
+        "type": "do",
+        "why": "Stated in the UX checklist (call and estimate on first screen; towns named; zip checker beats a vague region) and by Mapletree (name towns and a radius; phone number not buried behind a Contact page). Recurring in the Jobber, ServiceTitan and Zarla roundups: persistent phone and quote CTA on every page (D'Angelo, 4th Generation, O.J. Mann, J&D Western) and a sticky nav (The Electrical Works, 5 Points, J&D Western).",
+        "sources": [
+          "https://pxlpeak.com/blog/web-design/best-contractor-website-designs-2026",
+          "https://mapletree.studio/blog/websites-for-electricians-what-actually-works-2025/",
+          "https://www.getjobber.com/academy/electrical/electrician-websites/"
+        ],
+        "confidence": "high"
+      },
+      {
+        "finding": "Give each major service its own page with a specific example of the problem it solves (panel upgrade, EV charger, aluminum wiring, generator hookup) and separate residential from commercial. Note permits and inspection where relevant.",
+        "type": "do",
+        "why": "Jobber's roundup found individual service pages on D'Angelo, Power Electric & Solar, Cisco, Vancity and Collins; Zarla highlights focused panel-upgrade (mentions permits and inspection), EV-charger (names Level 2 circuits and panel capacity) and generator pages. The Electrical Works links to government incentive programs. Specific pages are what separate a real electrician from a template, and they help local search.",
+        "sources": [
+          "https://www.getjobber.com/academy/electrical/electrician-websites/",
+          "https://www.zarla.com/guides/electrician-website-examples"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Show what a job costs or how pricing works, and mention financing for big jobs. Examples: It's On Electric and Smiley Electric publish rates and timelines; KC Electrical advertises a flat $79 service call; O.J. Mann and Edelman show financing.",
+        "type": "do",
+        "why": "From the Jobber, UENI and ServiceTitan roundups. Cost fear is a main reason homeowners hesitate, and the CA contractor board warns consumers to be suspicious of businesses that hide costs, so openness reads as trustworthy. Only publish numbers the owner is willing to honor.",
+        "sources": [
+          "https://www.getjobber.com/academy/electrical/electrician-websites/",
+          "https://ueni.com/blog/electrician-websites/",
+          "https://www.servicetitan.com/blog/electrician-websites"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Keep the design plain and consistent: one or two brand colours tied to the logo, generous white space, restrained animation, and no heavy all-black pages. Match the style to the buyer (a homeowner page is not a commercial-buyer page).",
+        "type": "do",
+        "why": "From Hook's design-inspiration review: Puckett Electric uses red as the dominant colour without overdoing it; Randy's Electric builds trust with photos of friendly staff and customers; Wicks Electric's very dark palette can feel oppressive; clunky transitions and distracting accent bars hurt. Zarla warns against a page style that does not match the buyer. Hook sells design, so this is opinion from an interested party.",
+        "sources": [
+          "https://hookagency.com/blog/electrician-website-design-inspiration/",
+          "https://www.zarla.com/guides/electrician-website-examples"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Write copy in plain English about the customer's outcome, not the company. Avoid phrases like 'trusted electrical solutions provider'. Explain any jargon (for example what an inspection certificate or panel upgrade is) in one sentence.",
+        "type": "do",
+        "why": "Mapletree names jargon without explanation and vague coverage claims as failure patterns; Hook names 'focusing on the company instead of the customer' as a common mistake; Zarla advises describing the outcome the customer wants (safety, reliability) instead of the trade. This also counters generic AI-style copy.",
+        "sources": [
+          "https://mapletree.studio/blog/websites-for-electricians-what-actually-works-2025/",
+          "https://hookagency.com/blog/electrician-website-design-inspiration/",
+          "https://www.zarla.com/guides/electrician-website-examples"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Do not over-build. A small electrician does not need a 100-image gallery, an auto-feeding social widget, a live-chat popup or a blog nobody maintains. A short site with a few strong pages and a short contact form (name, phone, one line about the job) is enough, and it must load fast on mobile.",
+        "type": "do",
+        "why": "Mapletree lists over-building as a failure pattern and flags mobile loads over three seconds. UENI recommends compressed WebP hero images with explicit dimensions. Note the Mapletree statistics (70%+ of local searches on mobile; three-second threshold) are unsourced vendor claims, so rely on the principle, not the numbers.",
+        "sources": [
+          "https://mapletree.studio/blog/websites-for-electricians-what-actually-works-2025/",
+          "https://ueni.com/blog/electrician-websites/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Run a consistency check before launch: phone number (visible and tel: link), business name spelling, years in business, review count, service area, hours, and address must match the Google Business Profile and every other listing. Search the final HTML for placeholder values, empty links, and 'lorem' text.",
+        "type": "do",
+        "why": "This is my synthesis of what the page checks above found on otherwise credible sites (mismatched tel: links, 45 versus 50 years, 600+ versus 579 reviews, '#' links, '© Copyright |'). The contractor UX checklist also says addresses and phone numbers should match the Google Business Profile. The Stanford web credibility guidelines (third-party verification, a real organization behind the site) point the same way, though I only saw them through secondary summaries.",
+        "sources": [
+          "https://pxlpeak.com/blog/web-design/best-contractor-website-designs-2026",
+          "https://en.wikipedia.org/wiki/Stanford_Web_Credibility_Project",
+          "https://www.vancityelectric.ca/",
+          "https://www.collinselectric.ca/"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "finding": "Evidence gaps to know about: I found no independent survey or Reddit thread on what makes homeowners distrust a contractor's site, and no published before/after electrician redesign with hard metrics. Treat all conversion figures (35% lift, 68% stock-photo use, 75% judge credibility by design) as unverified marketing claims.",
+        "type": "insight",
+        "why": "Several searches for homeowner or Reddit discussion returned scam-avoidance guides and an old electrician forum thread, not site-design opinion. The only case studies found (High Effect for Campy's Electric, UK Partridge and Maskell) describe problems qualitatively. Recommending principles backed by many agreeing sources is safer than quoting numbers. A follow-up could survey r/electricians or r/HomeImprovement directly.",
+        "sources": [
+          "https://www.electrical-contractor.net/forums/ubbthreads.php/topics/18405/2.html",
+          "https://hookagency.com/blog/why-stock-photos-are-costing-contractors-jobs-and-what-to-use-instead/",
+          "https://higheffect.com/projects/electrician-website-design/"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  }
+]

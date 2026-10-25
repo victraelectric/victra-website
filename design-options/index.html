@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victra Style Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1d2b3a; --muted:#56636f; --rule:#d5dbe0; --bg:#eef1f3; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif; }
+  header.top { max-width:1240px; margin:0 auto; padding:40px 16px 8px; }
+  h1 { font-size:28px; margin:0 0 6px; }
+  .lede { color:var(--muted); max-width:70ch; margin:0; }
+  main { max-width:1240px; margin:0 auto; padding:16px; display:grid; gap:28px; }
+  section.opt { background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:24px; display:grid; grid-template-columns: 360px 1fr; gap:28px; }
+  .num { font:500 13px "IBM Plex Mono",monospace; color:var(--muted); letter-spacing:.04em; }
+  h2 { font-size:22px; margin:2px 0 10px; }
+  .why { margin:0 0 14px; }
+  .meta { font-size:14px; color:var(--muted); margin:0 0 6px; }
+  .sw { display:flex; gap:6px; margin:10px 0 14px; flex-wrap:wrap; }
+  .sw span { width:28px; height:28px; border-radius:3px; border:1px solid rgba(0,0,0,.12); }
+  a.open { display:inline-block; font-weight:600; color:#0b6a8f; }
+  .frames { display:flex; gap:18px; align-items:flex-start; min-width:0; }
+  .desk { flex:1; min-width:0; aspect-ratio: 1280/860; position:relative; overflow:hidden; border:1px solid var(--rule); border-radius:3px; background:#fafafa; }
+  .desk iframe { position:absolute; top:0; left:0; width:1280px; height:860px; border:0; transform-origin:0 0; }
+  .mob { width:170px; flex:none; aspect-ratio:375/760; position:relative; overflow:hidden; border:1px solid var(--rule); border-radius:10px; background:#fafafa; }
+  .mob iframe { position:absolute; top:0; left:0; width:375px; height:760px; border:0; transform-origin:0 0; transform:scale(calc(170/375)); }
+  .lbl { font:500 12px "IBM Plex Mono",monospace; color:var(--muted); margin-top:6px; }
+  @media (max-width: 900px) { section.opt { grid-template-columns:1fr; } .mob { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Victra Electric: six style directions</h1>
+  <p class="lede">Each is a working homepage mockup built from the real photos, licence and contact details. The previews scroll; open one to see it full size. Placeholders (reviews, towns, Nathan's photo, EV chargers) are marked on each page.</p>
+</header>
+<main id="list"></main>
+<script>
+const OPTS = [
+ { dir:"01-drawing-set", name:"The Drawing Set",
+   why:"The page is laid out like a permit drawing package: numbered sheets (E-000 to E-500), a title block with “Drawn N. Dressler”, a schedule-of-work table for services, and a revision table as the footer. The message underneath: the work is planned and measured before anything is touched. His CSA rule appears once, as a plain drawing note.",
+   pal:["#ffffff","#f3f5f7","#c3ced7","#3b5366","#1d2b3a","#2aa7d8"], fonts:"Barlow Semi Condensed, Barlow, IBM Plex Mono" },
+ { dir:"02-panel-directory", name:"The Panel Directory",
+   why:"The whole page reads like the directory card on a panel door: sections are numbered positions in odd/even columns, headers are engraved nameplates, and every photo is a referenced job note (W-01 to W-06) that the services point back to. Cyan is used only as a status light. Nothing is unlabelled or out of place, which is how he leaves a panel.",
+   pal:["#f2f4f4","#e4e8ea","#ffffff","#c3cbd1","#1d2b3a","#2aa7d8"], fonts:"Archivo, IBM Plex Mono" },
+ { dir:"03-coastal-editorial", name:"Coastal Quiet",
+   why:"Built on the logo’s waterline: a horizon rule runs through the hero, and the layout mirrors above and below it. A calm, editorial page with big photos and lots of space. It suggests a steady, confident practice that doesn’t need to shout, rooted in Victoria. Deliberately cool and coastal, not the cream-and-serif look.",
+   pal:["#f7f9fa","#e9eef1","#55636e","#14222f","#0b6a8f","#2aa7d8"], fonts:"Archivo (expanded), Instrument Sans, IBM Plex Mono" },
+ { dir:"04-swiss-grid", name:"Rational Grid",
+   why:"Swiss modernism applied to a trade: a strict 12-column grid with faint column lines behind the hero, huge navy section numerals that double as the menu, and services as a numbered spec list. One typeface, no rounded corners, cyan used only on things you press to make contact. The message: a mind that organizes information clearly, the opposite of guesswork.",
+   pal:["#ffffff","#f3f5f7","#d3dae0","#56636f","#1d2b3a","#2aa7d8"], fonts:"Schibsted Grotesk" },
+ { dir:"05-copper-craft", name:"Bare Copper",
+   why:"Treats the inside of the panel as the showpiece, the way a fine woodworker shows the joinery. Tight close-ups of dressed wiring, a “Cover off.” section with lettered callouts (A–D) you can hover, and a copper accent the colour of bare conductor. The message: the hidden work gets the same care as the visible work.",
+   pal:["#f3f1ed","#e8e5df","#9c5b2e","#3b5366","#1c2a38","#17222e"], fonts:"Archivo (expanded), Source Serif 4, IBM Plex Mono" },
+ { dir:"06-utility-signage", name:"Code-Grade Signage",
+   why:"Borrows the language of rated-equipment nameplates and good safety labels (no real certification marks). Each service is a spec plate with Scope / Where / Paperwork fields, and a rating bar under the hero carries the licence. It’s the most direct of the six: plain, high-contrast, built for phones. It’s the visual version of checking the rating before installing anything.",
+   pal:["#ffffff","#eef1f3","#c5ced6","#3b5366","#1d2b3a","#2aa7d8"], fonts:"Barlow Condensed, Barlow, IBM Plex Mono" },
+];
+const list = document.getElementById("list");
+OPTS.forEach((o,i) => {
+  const s = document.createElement("section"); s.className = "opt";
+  s.innerHTML = `
+    <div>
+      <div class="num">OPTION ${String(i+1).padStart(2,"0")}</div>
+      <h2>${o.name}</h2>
+      <p class="why">${o.why}</p>
+      <div class="sw">${o.pal.map(c=>`<span style="background:${c}" title="${c}"></span>`).join("")}</div>
+      <p class="meta">Fonts: ${o.fonts}</p>
+      <a class="open" href="${o.dir}/index.html" target="_blank" rel="noopener">Open full page →</a>
+    </div>
+    <div class="frames">
+      <div style="flex:1;min-width:0"><div class="desk"><iframe loading="lazy" src="${o.dir}/index.html" title="${o.name} desktop preview"></iframe></div><div class="lbl">Desktop, 1280 px</div></div>
+      <div><div class="mob"><iframe loading="lazy" src="${o.dir}/index.html" title="${o.name} phone preview"></iframe></div><div class="lbl">Phone, 375 px</div></div>
+    </div>`;
+  list.appendChild(s);
+});
+function fit(){ document.querySelectorAll(".desk").forEach(d=>{ d.querySelector("iframe").style.transform=`scale(${d.clientWidth/1280})`; }); }
+addEventListener("resize", fit); fit();
+</script>
+</body>
+</html>
