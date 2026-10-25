@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\glm_6\\AppData\\Local\\Temp\\claude\\C--Users-glm-6-OneDrive-Documents-VictraWebsite\\8625c469-2f77-4837-bb1b-970180aeb6f4\\scratchpad\\serve.ps1", "-Root", "C:\\Users\\glm_6\\OneDrive\\Documents\\VictraWebsite\\victra-website\\site"],
+      "port": 8765
+    }
+  ]
+}

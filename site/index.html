@@ -81,7 +81,7 @@
       <p class="hero-lede">I’m Nathan Dressler, a licensed electrical contractor with an FSR&nbsp;B. One person from the first call to the finished job, for homes and small businesses.</p>
       <div class="hero-actions">
         <a class="bigcall" href="tel:+16723241366"><span class="lbl">Call<br>Nathan</span>(672)&nbsp;324&#8209;1366</a>
-        <a class="textlink-light" href="#contact">Or send a photo of the job</a>
+        <a class="textlink-light" href="mailto:nathan@victraelectric.ca?subject=Quote%20request%20with%20photos&amp;body=Name%3A%0D%0APhone%3A%0D%0AAddress%20or%20area%3A%0D%0AWhat%20I%20need%3A%0D%0A%0D%0A(Photos%20attached.)">Or email a photo of the job</a>
       </div>
     </div>
     <figure class="hero-photo">
@@ -436,67 +436,14 @@
 
 <!-- CONTACT -->
 <section class="sec field" id="contact" aria-labelledby="contact-h">
-  <div class="wrap contact-grid">
-    <div>
-      <h2 id="contact-h">Get a quote</h2>
-      <p style="margin-top:var(--s4)">Call if it’s urgent. For everything else, the form works: a photo of the panel or the area saves a site visit more often than not.</p>
-      <div class="direct">
-        <a class="bigcall" href="tel:+16723241366"><span class="lbl">Call<br>Nathan</span>(672)&nbsp;324&#8209;1366</a>
-        <a class="mail" href="mailto:nathan@victraelectric.ca"><span class="k">Email</span><span class="v">nathan@victraelectric.ca</span></a>
-      </div>
+  <div class="wrap contact-wrap">
+    <h2 id="contact-h">Get a quote</h2>
+    <p style="margin-top:var(--s4)">Call if it’s urgent. For everything else, email me your name, phone number, address or area and what you need. A photo of the panel or the area saves a site visit more often than not.</p>
+    <div class="direct">
+      <a class="bigcall" href="tel:+16723241366"><span class="lbl">Call<br>Nathan</span>(672)&nbsp;324&#8209;1366</a>
+      <a class="mail" href="mailto:nathan@victraelectric.ca?subject=Quote%20request&amp;body=Name%3A%0D%0APhone%3A%0D%0AAddress%20or%20area%3A%0D%0AWhat%20I%20need%3A%0D%0A%0D%0A(Photos%20of%20the%20panel%20or%20the%20area%20help.)"><span class="k">Email</span><span class="v">nathan@victraelectric.ca</span></a>
     </div>
-
-    <!--
-      FORM DELIVERY: set data-endpoint to a form service URL (e.g. a Formspree/Basin/Netlify form
-      endpoint that accepts multipart POST) to send requests straight to Nathan's inbox, photos included.
-      With data-endpoint empty, the form opens the visitor's email app with everything filled in
-      and asks them to attach their photos there.
-    -->
-    <form class="plate" id="quote" novalidate data-endpoint="" action="mailto:nathan@victraelectric.ca" method="post" enctype="multipart/form-data">
-      <div class="plate-head"><h3>Work request</h3><span class="cls" id="req-no">VICTRA ELECTRIC</span></div>
-      <div class="plate-body" id="form-body">
-        <div class="fld">
-          <label for="f-name">Name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-          <p class="err" id="e-name">Add your name so I know who to ask for.</p>
-        </div>
-        <div class="fld">
-          <label for="f-phone">Phone</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-phone" data-check="phone">
-          <p class="err" id="e-phone">Add a 10-digit phone number I can call back.</p>
-        </div>
-        <div class="fld full">
-          <label for="f-area">Address or area</label>
-          <input id="f-area" name="area" type="text" autocomplete="street-address" required aria-describedby="h-area e-area">
-          <p class="help" id="h-area">A neighbourhood is fine to start.</p>
-          <p class="err" id="e-area">Add an address or the area you’re in.</p>
-        </div>
-        <div class="fld full">
-          <label for="f-need">What you need <span class="count" id="need-count" aria-hidden="true">0&nbsp;/&nbsp;1000</span></label>
-          <textarea id="f-need" name="need" required maxlength="1000" aria-describedby="h-need e-need"></textarea>
-          <p class="help" id="h-need">For example: “Panel is full, want to add a heat pump.”</p>
-          <p class="err" id="e-need">Tell me briefly what the job is.</p>
-        </div>
-        <div class="fld full">
-          <label for="f-photo">Photos <span class="opt">(optional, up to 5)</span></label>
-          <div class="drop" id="drop">
-            <input id="f-photo" name="photo" type="file" accept="image/*" multiple aria-describedby="h-photo e-photo">
-          </div>
-          <p class="help" id="h-photo">Panel with the door open, or the spot where the work goes. Drag photos here or pick them.</p>
-          <p class="err" id="e-photo" role="alert"></p>
-          <ul class="thumbs" id="thumbs" aria-label="Photos added"></ul>
-        </div>
-        <div class="submit-row full">
-          <button class="submit" type="submit">Send request</button>
-          <p class="status" id="f-status" role="status" aria-live="polite"></p>
-        </div>
-        <div class="full draft-note" id="draft-note" hidden>
-          <span>Your answers are saved on this device until you send them.</span>
-          <button class="linkbtn" type="button" id="clear-draft">Clear the form</button>
-        </div>
-        <p class="full consent">I use these details only to reply about this job. They’re not shared or added to any mailing list.</p>
-      </div>
-    </form>
+    <p class="contact-note">I use your details only to reply about your job. They’re not shared or added to any mailing list.</p>
   </div>
 </section>
 </main>
