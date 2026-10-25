@@ -17,7 +17,7 @@ Nathan Dressler, the owner, is extremely detail-oriented and very capable. For e
 - Owner: Nathan Dressler, FSR B. FSR B (Field Safety Representative, class B) is BC's certificate for supervising electrical work.
 - Licence: **LIC-00215210** (Technical Safety BC, active). Link it to https://www.technicalsafetybc.ca/regulatory-resources/find-a-licensed-contractor/contractor?id=8BF3FD39-B732-F111-88B4-7CED8DE0B019
 - Phone: (672) 324-1366, linked as `tel:+16723241366`
-- Email: nathan@victraelectric.ca
+- Email: info@victraelectric.ca
 - Based in Victoria, BC. Mark the list of service-area towns as a placeholder to confirm.
 - Services backed by the photos: panel replacements and upgrades, service upgrades (mast, meter base), generator transfer panels, heat pump wiring, interior and kitchen lighting, light commercial service work. EV chargers are a likely service but unconfirmed, so mark it as a placeholder.
 - **Do not invent:** years in business, review counts, star ratings, testimonials, prices, team size, or "family-owned". Where a section needs those, use a clearly visible placeholder block (e.g. a dashed outline that says "Google reviews embed goes here").

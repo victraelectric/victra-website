@@ -12,7 +12,7 @@ These come from Nathan's email signature and were checked against the Technical 
 | Safety record | 0 enforcement actions, 0 overdue non-compliances | TSBC registry |
 | Based in | Victoria, BC | TSBC registry |
 | Phone | (672) 324-1366 (mobile) | Signature and registry |
-| Email | nathan@victraelectric.ca | Signature and registry |
+| Email | info@victraelectric.ca | Signature and registry |
 | Domain | victraelectric.ca (the email domain, so it's already registered) | Signature |
 
 ## Notes for the build
