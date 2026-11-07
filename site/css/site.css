@@ -354,18 +354,17 @@ body.menu-open{ overflow:hidden; }
 .svc.nophoto{ grid-template-columns:1fr; }
 
 /* Home: compact services list */
+.sec.svc-band{ padding:var(--s7) 0; }
 .svc-sum{ display:grid; gap:var(--s5); }
-.svc-sum-head{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--s4); }
+.svc-sum-title{ text-align:center; margin-top:calc(-1 * var(--s4)); margin-bottom:var(--s4); }
 /* Three groups: Residential / Commercial / Maintenance, a few links each */
 .svc-groups{ display:grid; gap:var(--s5); }
 .svc-group h3{ font-size:22px; letter-spacing:.02em; border-top:2px solid var(--ink); padding-top:var(--s3); margin-bottom:var(--s2); }
 .svc-group ul{ list-style:none; margin:0; padding:0; }
-.svc-group li{ border-bottom:1px solid var(--rule); }
+.svc-group li{ border-bottom:1px solid var(--rule); padding:var(--s2) 0; color:var(--ink); font-weight:500; font-size:16px; }
 .svc-group li:last-child{ border-bottom:0; }
-.svc-group a{ display:block; padding:var(--s2) 0; color:var(--ink); text-decoration:none; font-weight:500; font-size:16px; }
-.svc-group a:hover{ color:#1f86ad; text-decoration:underline; }
 @media (min-width:600px){ .svc-groups{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s5); } }
-@media (min-width:900px){ .svc-sum{ grid-template-columns:1fr 3fr; gap:var(--s7); } .svc-groups{ gap:var(--s6); } }
+@media (min-width:900px){ .svc-groups{ gap:var(--s6); } }
 
 /* Contact buttons: same size side by side; email in the accent colour, call in white */
 .cta-btn{
