@@ -79,9 +79,8 @@ p:last-child{ margin-bottom:0; }
 .hero-grid{ display:grid; }
 .hero-text{ padding:var(--s6) var(--gutter) var(--s6); }
 .hero-eyebrow{ font-size:17px; color:#c9d3db; letter-spacing:.01em; margin-bottom:var(--s3); }
-.hero h1{ font-size:clamp(2.6rem, 11vw, 5.25rem); line-height:.95; margin-bottom:var(--s5); }
+.hero h1{ font-size:clamp(2.6rem, 11vw, 5.25rem); line-height:.95; margin-bottom:var(--s6); }
 .hero h1 em{ font-style:normal; color:var(--cyan); }
-.hero-lede{ font-size:21px; line-height:1.65; color:#e4eaef; max-width:28em; margin-bottom:var(--s6); }
 .hero-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s4) var(--s5); }
 .bigcall{
   display:inline-flex; align-items:center; gap:var(--s3);
@@ -409,12 +408,11 @@ body.menu-open{ overflow:hidden; }
 /* ---------- Phones/tablets: density pass (2026-11-07) ----------
    The sticky Email/Call bar is the only contact control under 900px;
    the header pill and in-page button pairs are hidden as duplicates. */
-.lede-phone{ display:none; }
 @media (max-width:899px){
   .hero-actions, .cta-actions, .direct{ display:none; }
   .menubtn{ margin-left:auto; }
 
-  /* Hero: photo strip on top, tighter type, short lede */
+  /* Hero: photo strip on top, tighter type */
   .hero-grid{ display:flex; flex-direction:column; }
   .hero-photo{ order:-1; aspect-ratio:auto; height:300px; }
   /* zoomed crop on the lit cabinets + pendant; the band itself is mirrored */
@@ -424,10 +422,7 @@ body.menu-open{ overflow:hidden; }
     background:linear-gradient(180deg, rgba(29,43,58,0), var(--ink)); }
   .hero-text{ padding:var(--s3) var(--gutter) var(--s5); }
   .hero-eyebrow{ font-size:14px; margin-bottom:var(--s2); }
-  .hero h1{ font-size:clamp(2rem, 9.5vw, 2.6rem); line-height:.98; margin-bottom:var(--s3); }
-  .hero-lede{ font-size:17px; line-height:1.55; margin-bottom:0; }
-  .lede-phone{ display:block; }
-  .lede-desk{ display:none; }
+  .hero h1{ font-size:clamp(2rem, 9.5vw, 2.6rem); line-height:.98; margin-bottom:0; }
 
   /* Quote band: heading + tip only */
   .cta-band .wrap{ padding-top:var(--s6); padding-bottom:var(--s6); gap:0; }
