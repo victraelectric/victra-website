@@ -350,7 +350,7 @@ body.menu-open{ overflow:hidden; }
 
 /* Services: grouped plates on the services page */
 .svc-group-head{ margin:var(--s7) 0 var(--s4); padding-bottom:var(--s2); border-bottom:2px solid var(--ink); }
-.toolbar + .svc-group-head{ margin-top:var(--s5); }
+.svc-group-head:first-child{ margin-top:0; }
 .svc-group-head h2{ font-size:clamp(1.5rem, 3.5vw, 2rem); }
 .svc.nophoto{ grid-template-columns:1fr; }
 
