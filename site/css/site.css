@@ -262,6 +262,18 @@ button{ font:inherit; color:inherit; }
 .menubtn svg{ width:18px; height:18px; }
 .menubtn[aria-expanded="true"]{ background:var(--ink); color:#fff; }
 @media (min-width:900px){ .menubtn{ display:none; } }
+/* Phones/tablets: icon-only menu button at the far right, email button before it,
+   so the full email address fits in the header without sideways scrolling. */
+@media (max-width:899px){
+  .site-head .wrap{ gap:var(--s3); }
+  .callbtn{ order:1; margin-left:auto; padding:var(--s2) var(--s3); }
+  .callbtn span{ font-size:clamp(16px, 5vw, 20px); }
+  .menubtn{ order:2; margin-left:0; width:48px; padding:0; justify-content:center; }
+  .menubtn span{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .menubtn svg{ width:22px; height:22px; }
+}
+/* Very narrow phones: the bottom Email/Call bar already covers email. */
+@media (max-width:349px){ .callbtn{ display:none; } .menubtn{ margin-left:auto; } }
 .sheet{
   position:fixed; left:0; right:0; top:72px; z-index:49;
   background:var(--paper); border-bottom:2px solid var(--ink);
