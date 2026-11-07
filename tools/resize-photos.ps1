@@ -30,6 +30,14 @@ $photos = [ordered]@{
   'log-meter-open'        = 'in-progress\exterior-meter-base-open__20261005_113009.jpg'
   'log-meter-base'        = 'after\meter-base-new-2__20261014_133852.jpg'
   'log-panel-wall'        = 'after\panel-new__20261005_131925.jpg'
+  'svc2-panel'            = 'after\commercial-panel-tall-hq.jpg'
+  'svc2-heatpump'         = 'after\heat-pump-roof-hq.jpg'
+  'svc2-shower'           = 'after\shower-reno-hq.jpg'
+  'svc2-pendants'         = 'after\pendants-highceiling-hq.jpg'
+  'svc2-service'          = 'after\resi-service-upgrade-hq.jpg'
+  'svc2-shoplights'       = 'after\shop-highbay-lighting-hq.jpg'
+  'svc2-extlights'        = 'after\exterior-wall-lighting-hq.jpg'
+  'svc2-roughin'          = 'after\resi-rough-in-hq.jpg'   # converted from HEIC via Windows imaging
 }
 
 $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }

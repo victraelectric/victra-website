@@ -52,9 +52,10 @@
 
 
   // Home: recent work slideshow. Advances every 5 s, pauses on hover/focus or a hidden tab; dots jump to a photo. It only cross-fades, so it still runs with reduced motion on.
-  (function () {
-    var box = $('[data-slides]'); if (!box) return;
-    var slides = $$('.slide', box), dotsWrap = $('.dots', box), i = 0, t = null;
+  // Also used once per group on the Services page; there the caption line under the photo follows the active slide.
+  $$('[data-slides]').forEach(function (box) {
+    var slides = $$('.slide', box), dotsWrap = $('.dots', box), cap = $('.slides-cap', box), i = 0, t = null;
+    if (!slides.length || !dotsWrap) return;
     // A blurred copy of each photo fills the frame behind it, so portrait shots sit centred without empty bars.
     slides.forEach(function (s) { var im = $('img', s), bg = im.cloneNode(); bg.className = 'bg'; bg.alt = ''; bg.setAttribute('aria-hidden', 'true'); s.insertBefore(bg, im); });
     var dots = slides.map(function (s, n) {
@@ -67,6 +68,7 @@
       i = (n + slides.length) % slides.length;
       slides.forEach(function (s, k) { s.classList.toggle('is-on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
       dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
+      if (cap) cap.textContent = slides[i].getAttribute('data-cap') || '';
     }
     function stop() { clearInterval(t); t = null; }
     function restart() { stop(); t = setInterval(function () { show(i + 1); }, 5000); }
@@ -74,6 +76,6 @@
     box.addEventListener('focusin', stop); box.addEventListener('focusout', restart);
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else restart(); });
     show(0); restart();
-  })();
+  });
 
 })();

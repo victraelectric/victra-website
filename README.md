@@ -48,7 +48,7 @@ Open items:
 - **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. Needs a vector of the mountain mark (ask Nathan for the original file, or redraw it as SVG). Not started.
 - **Mobile pass** (deliberately deferred; desktop first): the hero / quote-band email + call buttons stack on phones, and the header email button is wide on small screens.
 - **About page** still uses first person ("I run Victra Electric on my own"); the rest of the site now avoids saying it's one person. Decide whether About stays personal.
-- **Services page** small-job plates have no photos (no outlet, switch or fixture shots exist). Ask Nathan for a few from upcoming service calls.
+- **Services page** rebuilt 2026-11-07 (text-first groups: Repairs + safety, Homes, Commercial; eight `svc2-*` photos in a side column; research in `research/services-research.md`). Confirm with Nathan: EV chargers (still flagged on the page), hot tubs, insurance letters, emergency lighting, three-phase work, and the town list in "How a job goes". Old `.svc`/`.plate` service CSS in site.css is now unused by this page.
 - **Unused images** from the deleted Work page are still in `site/img/` (ba-exterior-*, ba-*-before, log-* except log-meter-base, hero-panel). Keep for the gallery or delete.
 - **Website button** on the Google profile: make sure victraelectric.ca points somewhere sensible before the site launches.
 
