@@ -470,7 +470,7 @@ body.menu-open{ overflow:hidden; }
   .sv-start li b{ display:block; font-size:17px; }
 }
 
-.sv-group{ display:grid; gap:var(--s5); scroll-margin-top:130px; }
+.sv-group{ display:grid; gap:var(--s5); scroll-margin-top:var(--s4); }
 .sv-group + .sv-group{ border-top:2px solid var(--ink); padding-top:var(--s7); margin-top:var(--s7); }
 .sv-group h2{ font-size:clamp(1.75rem, 4vw, 2.5rem); }
 .sv-intro{ color:var(--steel); font-size:18px; margin:var(--s3) 0 0; max-width:62ch; }
@@ -480,7 +480,7 @@ body.menu-open{ overflow:hidden; }
 .sv-photos img{ width:100%; height:100%; object-fit:cover; display:block; }
 .sv-photos figcaption{ font-size:13px; color:var(--steel); margin-top:4px; line-height:1.3; }
 .sv-items{ display:grid; gap:var(--s5) var(--s6); align-content:start; }
-.sv-item{ background:var(--paper); border-top:3px solid var(--ink); padding:var(--s4) var(--s4) var(--s5); display:grid; gap:var(--s2); align-content:start; scroll-margin-top:130px; }
+.sv-item{ background:var(--paper); border-top:3px solid var(--ink); padding:var(--s4) var(--s4) var(--s5); display:grid; gap:var(--s2); align-content:start; scroll-margin-top:var(--s4); }
 .sv-item h3{ font-size:22px; letter-spacing:.02em; }
 .sv-item p{ margin:0; }
 .sv-item p + p{ margin-top:var(--s2); }
