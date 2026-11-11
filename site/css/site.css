@@ -197,6 +197,16 @@ p:last-child{ margin-bottom:0; }
 /* ---------- Contact ---------- */
 .contact-wrap > *{ max-width:640px; }
 .contact-note{ font-size:13px; color:var(--steel); margin-top:var(--s4); }
+.area-map{ position:relative; z-index:0; isolation:isolate; aspect-ratio:1 / 1; margin-top:var(--s5); border:1px solid var(--rule); border-radius:var(--r); background:var(--field); }
+.area-map .leaflet-control-attribution{ font-size:10px; background:rgba(255,255,255,.7); }
+.area-map .leaflet-tile{ will-change:transform; } /* stops hairline seams between tiles on scaled displays (e.g. Windows 125%) */
+/* Town labels: dot + name in the small-uppercase label style, with a light halo over the map */
+.area-pin i{ position:absolute; width:5px; height:5px; margin:-2.5px 0 0 -2.5px; border-radius:50%; background:var(--ink); }
+.area-pin span{ position:absolute; top:-6px; left:7px; white-space:nowrap;
+  font:600 11px/1 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--ink);
+  text-shadow:0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+.area-pin.l span{ left:auto; right:7px; }
+.area-pin.u span{ top:-19px; left:0; transform:translateX(-50%); }
 .direct{ display:grid; gap:var(--s4); margin-top:var(--s5); }
 .direct .bigcall{ justify-content:space-between; width:100%; }
 .direct .mail{ display:block; border:2px solid var(--ink); border-radius:var(--r); padding:var(--s3) var(--s4); text-decoration:none; color:var(--ink); }
@@ -335,7 +345,8 @@ body.menu-open{ overflow:hidden; }
 
 /* Contact page */
 .contact-grid{ display:grid; gap:var(--s7); }
-@media (min-width:900px){ .contact-grid{ grid-template-columns:7fr 5fr; align-items:start; } }
+/* Desktop: narrower Email/Call column, wider map column (Service area heading + text sit above the map) */
+@media (min-width:900px){ .contact-grid{ grid-template-columns:5fr 6fr; gap:var(--s8); align-items:start; } }
 .about-grid > .portrait-ph{ margin-top:0; }
 
 /* Closing call-to-action band */
