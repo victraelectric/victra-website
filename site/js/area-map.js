@@ -44,6 +44,7 @@
     // Esri light grey canvas, base only: our own labels replace its place names. No API key.
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 16,
+      minNativeZoom: 10,   // coarser tile levels print "British Columbia" across the area; scale z10 down instead
       attribution: 'Tiles &copy; Esri, HERE, Garmin &middot; &copy; OpenStreetMap contributors'
     }).addTo(map);
 

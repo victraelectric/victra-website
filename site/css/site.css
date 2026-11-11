@@ -345,8 +345,13 @@ body.menu-open{ overflow:hidden; }
 
 /* Contact page */
 .contact-grid{ display:grid; gap:var(--s7); }
-/* Desktop: narrower Email/Call column, wider map column (Service area heading + text sit above the map) */
-@media (min-width:900px){ .contact-grid{ grid-template-columns:5fr 6fr; gap:var(--s8); align-items:start; } }
+/* Desktop: Email/Call left, Service area heading + text + map right. The map is capped to the
+   screen height (minus the sticky header and the heading/text above it) so the whole
+   Service area block fits in one view on a 16:9 laptop screen. */
+@media (min-width:900px){
+  .contact-grid{ grid-template-columns:6fr 5fr; gap:var(--s8); align-items:start; }
+  .contact-grid .area-map{ max-height:calc(100vh - 300px); min-height:340px; }
+}
 .about-grid > .portrait-ph{ margin-top:0; }
 
 /* Closing call-to-action band */
