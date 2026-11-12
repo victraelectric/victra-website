@@ -349,8 +349,23 @@ body.menu-open{ overflow:hidden; }
    screen height (minus the sticky header and the heading/text above it) so the whole
    Service area block fits in one view on a 16:9 laptop screen. */
 @media (min-width:900px){
-  .contact-grid{ grid-template-columns:6fr 5fr; gap:var(--s8); align-items:start; }
+  .contact-grid{ grid-template-columns:6fr 5fr; gap:var(--s8); align-items:stretch; }
   .contact-grid .area-map{ max-height:calc(100vh - 300px); min-height:340px; }
+}
+/* "What to include": phones keep the one-paragraph intro (compact); desktop swaps it for a
+   labelled bullet list, and the Email/Call buttons + privacy note drop to the bottom of the
+   column so they end level with the map's bottom edge (no empty block under the buttons). */
+.what{ display:none; }
+@media (min-width:900px){
+  .what-short{ display:none; }
+  .what{ display:block; margin-top:var(--s6); }
+  .what-k{ margin:0 0 var(--s3); font:600 12px/1.4 var(--f-body); letter-spacing:.1em; text-transform:uppercase; color:var(--steel); }
+  .what-list{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s3); }
+  .what-list li{ position:relative; padding-left:var(--s5); }
+  .what-list li::before{ content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; background:var(--cyan); }
+  .what-after{ margin-top:var(--s4); color:var(--steel); }
+  .contact-grid .contact-wrap{ display:flex; flex-direction:column; }
+  .contact-grid .contact-wrap .direct{ margin-top:auto; padding-top:var(--s6); }
 }
 .about-grid > .portrait-ph{ margin-top:0; }
 
@@ -499,7 +514,17 @@ body.menu-open{ overflow:hidden; }
   .sv-intro{ font-size:17px; }
 }
 
-.sv-how{ background:var(--paper); }
+.sv-how{ background:var(--paper); position:relative; overflow:hidden; isolation:isolate; }
+.sv-how > .wrap{ position:relative; z-index:1; }
+/* Faint mountain (traced from the logo) rising from the bottom edge like a horizon; the reflection is cropped off. */
+.sv-how::before{
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  --w:clamp(640px, 110vw, 1700px);
+  width:var(--w); aspect-ratio:222/106; left:50%; transform:translateX(-50%);
+  bottom:calc(var(--w) * -0.215);   /* puts the waterline on the section's bottom edge */
+  background:url(../img/mountain-mark.svg) no-repeat center/100% 100%;
+  filter:grayscale(1); opacity:.055;
+}
 .sv-how ol{ list-style:none; margin:0; padding:0; display:grid; gap:var(--s5); counter-reset:step; }
 .sv-how li{ border-top:2px solid var(--ink); padding-top:var(--s3); counter-increment:step; }
 .sv-how li h3{ font-size:20px; letter-spacing:.02em; margin-bottom:var(--s2); }

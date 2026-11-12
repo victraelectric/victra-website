@@ -45,12 +45,14 @@ Copy rules agreed this session: anchor on service calls, repairs and renovations
 
 Open items:
 - **Reviews.** The Google Business Profile is public but not yet verified; it has no reviews. Replace the About page "Reviews" placeholder with a plain link to the profile (need its Share link), and add a reviews widget once there are 3 to 5 reviews.
-- **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. Needs a vector of the mountain mark (ask Nathan for the original file, or redraw it as SVG). Not started.
+- **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. The vector mark now exists (`Logos/victra-mountain-mark.svg`, also `site/img/mountain-mark.svg`) and is already used as a faint horizon behind "How a job goes" on the Services page (`.sv-how::before` in site.css). Header enlargement and hero watermark not started.
 - **Mobile pass** (deliberately deferred; desktop first): the hero / quote-band email + call buttons stack on phones, and the header email button is wide on small screens.
 - **About page** still uses first person ("I run Victra Electric on my own"); the rest of the site now avoids saying it's one person. Decide whether About stays personal.
 - **Services page** rebuilt 2026-11-07 (text-first groups: Repairs + safety, Homes, Commercial; eight `svc2-*` photos in a side column; research in `research/services-research.md`). Confirm with Nathan: EV chargers (still flagged on the page), hot tubs, insurance letters, emergency lighting, three-phase work, and the town list in "How a job goes". Old `.svc`/`.plate` service CSS in site.css is now unused by this page.
 - **Unused images** from the deleted Work page are still in `site/img/` (ba-exterior-*, ba-*-before, log-* except log-meter-base, hero-panel). Keep for the gallery or delete.
 - **Website button** on the Google profile: make sure victraelectric.ca points somewhere sensible before the site launches.
+
+Contact page (2026-11-11): on desktop, "Email or call" shows a "What to include in your email" label with a four-item bullet list, and the Email/Call buttons and privacy note sit at the bottom of the column so they end level with the service area map (`.what*` rules in site.css). Phones keep the original one-paragraph intro. Mockups (`contact-mockups.html`, `contact-draft.html`) are in the parent folder; direction B ("How a job goes" under the buttons) and C (a work photo filling the gap) were the alternatives.
 
 ### Before going live
 
@@ -77,7 +79,7 @@ Then open http://localhost:8080/
 | `research/` | Design research brief, verified business facts, photo review |
 | `site-photos/` | Web-ready copies of the job photos (resized, metadata and GPS removed), sorted into before / in-progress / after / pairs |
 | `design-options/` | Six homepage mockups plus a comparison page (`index.html`) and screenshots |
-| `Logos/` | The two logo PNGs supplied (a vector file is still needed) |
+| `Logos/` | The two logo PNGs supplied, plus `victra-mountain-mark.svg`: a vector of the mountain-and-reflection mark (no wordmark), traced from the 384 px logo and cleaned up 2026-11-11 (straight ridges, tapered snow streaks, flat ripples). Two flat colours, navy `#091024` and cyan `#3096b9`; viewBox 222×106. The full logo with the wordmark is still raster only. |
 
 `Real Work Photos/` (the original phone photos) is **not** in git. The originals are large and contain GPS locations of customers' homes. They stay on the original machine.
 
