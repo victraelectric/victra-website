@@ -477,7 +477,7 @@ body.menu-open{ overflow:hidden; }
 .sv-start li span{ color:var(--steel); }
 .sv-start li a::after{ content:"→"; color:var(--cyan); font-weight:600; grid-column:2; grid-row:1 / span 2; align-self:center; }
 @media (min-width:900px){
-  .sv-start ul{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--s5); border-top:0; }
+  .sv-start ul{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s5); border-top:0; }
   .sv-start li a{ border-top:2px solid var(--ink); border-bottom:0; padding:var(--s3) 0 0; grid-template-columns:1fr; }
   .sv-start li a::after{ display:none; }
   .sv-start li a:hover{ background:none; }

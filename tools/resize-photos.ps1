@@ -1,6 +1,10 @@
 # Builds site/img/ from site-photos/: two widths per photo, JPEG q82.
 # Re-encoding through System.Drawing drops all metadata (EXIF, GPS).
 # Run from the repo root:  powershell -ExecutionPolicy Bypass -File tools\resize-photos.ps1
+# Only some photos:        add  -Only svc2-splices,svc2-feeder
+# (A full run re-encodes every photo; the svc2-* files come out byte-different, so prefer -Only.)
+param([string[]]$Only)
+$Only = @($Only | ForEach-Object { $_ -split ',' } | Where-Object { $_ })   # -File passes "a,b" as one string
 Add-Type -AssemblyName System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -38,6 +42,9 @@ $photos = [ordered]@{
   'svc2-shoplights'       = 'after\shop-highbay-lighting-hq.jpg'
   'svc2-extlights'        = 'after\exterior-wall-lighting-hq.jpg'
   'svc2-roughin'          = 'after\resi-rough-in-hq.jpg'   # converted from HEIC via Windows imaging
+  'svc2-splices'          = 'before\exposed-splices-hq.jpg'
+  'svc2-feeder'           = 'before\burnt-feeder-breaker-hq.jpg'
+  'svc2-blower'           = 'before\blower-motor-hq.jpg'
 }
 
 $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
@@ -45,6 +52,7 @@ $params = New-Object System.Drawing.Imaging.EncoderParameters 1
 $params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 82L
 
 foreach ($name in $photos.Keys) {
+  if ($Only -and $Only -notcontains $name) { continue }
   $img = [System.Drawing.Image]::FromFile((Join-Path $src $photos[$name]))
   foreach ($long in 1600, 800) {
     $scale = [Math]::Min(1.0, $long / [Math]::Max($img.Width, $img.Height))
