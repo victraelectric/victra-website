@@ -18,6 +18,7 @@ $photos = [ordered]@{
   'svc-heatpump'          = 'after\heat-pump-disconnect__20261009_144422.jpg'
   'svc-lighting'          = 'after\pendant-lights__20260611_100717.jpg'
   'ba-panel-after'        = 'pairs\03-panel-replacement\after__20261005_131925.jpg'
+  # The commercial service room "after" shot is left out on purpose: its labels show a street address.
   'log-meter-base'        = 'after\meter-base-new-2__20261014_133852.jpg'
   'svc2-panel'            = 'after\commercial-panel-tall-hq.jpg'
   'svc2-heatpump'         = 'after\heat-pump-roof-hq.jpg'

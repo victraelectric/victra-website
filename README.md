@@ -55,8 +55,9 @@ Contact page (2026-11-11): on desktop, "Email or call" shows a "What to include 
 
 ### Before going live
 
-- A real photo of Nathan can replace the silhouette later. Google reviews stay hidden until real ones exist.
-- **Photos** were confirmed OK to use on 2026-11-28.
+- **Placeholders.** A real photo of Nathan still has to replace the silhouette. Google reviews are hidden until real ones exist. The EV charger and service-area town items are fine (Graham, 2026-11-28).
+- The commercial service room "after" photo is left out on purpose: its labels show a street address. Its copies are removed from `site/img/` and from `tools/resize-photos.ps1`. The originals are still in `site-photos/` (not published); don't use them without blurring the labels.
+- The photos on the site were confirmed OK to use on 2026-11-28. That doesn't change the exclusions here.
 - The garage generator before/after pair is left out on purpose: the "before" shows a customer's street address on the old panel.
 
 ### Launch files and hosting

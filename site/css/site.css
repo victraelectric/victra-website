@@ -466,13 +466,11 @@ body.menu-open{ overflow:hidden; }
   .site-foot{ padding-top:var(--s6); }
   .foot-grid{ gap:var(--s4); }
   .foot-grid > div:nth-child(2), .foot-grid > div:nth-child(3) .k, .foot-grid > div:nth-child(3) br{ display:none; }
-  .foot-grid > div:nth-child(3) a{ display:inline-block; margin-right:18px; padding:11px 0; }
+  .foot-grid > div:nth-child(3) a{ display:inline-block; margin-right:18px; padding:4px 0; }
   .foot-base{ margin-top:var(--s4); }
 
   /* Keep the page's end clear of the bottom bar, home indicator included */
   body{ padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
-  /* Bigger touch area on the breadcrumb link without moving anything */
-  .crumb a{ display:inline-block; padding:14px 8px; margin:-14px -8px; }
 }
 
 /* ---------- Services page (2026-11-07 rebuild): text-first groups, photos in a side column ---------- */
@@ -570,8 +568,14 @@ body.menu-open{ overflow:hidden; }
   .sv-ask p{ border-left:1px solid var(--rule); padding-left:var(--s5); } /* divider between title and text */
 }
 
-/* ---------- Phone layout pass (2026-11-28). Kept last so it wins over the component rules above. ---------- */
+/* ---------- Phone layout pass (two passes, merged 2026-11-28). Kept last so it wins over the component rules above. ---------- */
 @media (max-width:899px){
+  /* Hit areas grow to ~44px with padding; negative margins keep the layout where it was */
+  .crumb{ font-size:13px; }
+  .crumb a{ display:inline-block; padding:14px 6px; margin:-14px -6px; }
+  .foot-grid > div:nth-child(3) a{ padding:10px 0; margin-right:16px; }
+  .foot-base a{ display:inline-block; padding:12px 0; margin:-12px 0; text-decoration:underline; text-decoration-color:rgba(159,176,190,.5); }
+
   /* Slideshow dots: finger-sized. The 44px row also holds a two-line caption, so the page
      no longer jumps when the slide changes. */
   .dots{ gap:0; margin-top:0; }
