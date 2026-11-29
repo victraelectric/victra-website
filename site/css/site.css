@@ -560,3 +560,19 @@ body.menu-open{ overflow:hidden; }
   .sv-ask{ grid-template-columns:auto auto; justify-content:center; gap:var(--s5); align-items:center; } /* own mini-row, centred on the page */
   .sv-ask p{ border-left:1px solid var(--rule); padding-left:var(--s5); } /* divider between title and text */
 }
+
+/* ---------- Phones: tap-target + readability pass (2026-11-29) ----------
+   Hit areas grow to ~44px with padding; negative margins keep the visual
+   layout where it was. */
+@media (max-width:899px){
+  /* Breadcrumb: a touch larger, and "Home" gets a full-size hit area */
+  .crumb{ font-size:13px; }
+  .crumb a{ display:inline-block; padding:14px 6px; margin:-14px -6px; }
+  /* Footer page links and the licence link */
+  .foot-grid > div:nth-child(3) a{ padding:10px 0; margin-right:16px; }
+  .foot-base a{ display:inline-block; padding:12px 0; margin:-12px 0; text-decoration:underline; text-decoration-color:rgba(159,176,190,.5); }
+  /* Slideshow dots: same dot, bigger hit area */
+  .dots{ gap:0; }
+  .dots button{ width:44px; height:44px; }
+  .sv-slides .dots button{ width:40px; height:40px; }
+}
