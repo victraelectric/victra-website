@@ -1,0 +1,10 @@
+// Cloudflare Workers deploy config: serves the static site in ./site.
+// "name" must match the project name in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "victra-website",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./site"
+  }
+}
