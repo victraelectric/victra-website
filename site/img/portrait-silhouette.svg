@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#dde3e8"/>
+  <!-- Faint ridge line, echoing the mountain mark -->
+  <path fill="#cdd6dd" d="M0 430 130 330l52 36 108-116 82 90 46-34 70 62 92-104 98 108 46-32 76 64v196H0Z"/>
+  <g fill="#3b5366">
+    <!-- Shoulders -->
+    <path d="M160 600c4-92 42-138 128-164l54-18c8-4 12-12 12-22v-28h92v28c0 10 4 18 12 22l54 18c86 26 124 72 128 164Z"/>
+    <!-- Head -->
+    <path d="M322 248h156v22c0 72-35 124-78 124s-78-52-78-124Z"/>
+    <!-- Hard hat -->
+    <path d="M298 220c0-66 32-106 72-117v-3c0-6 5-10 11-10h38c6 0 11 4 11 10v3c40 11 72 51 72 117Z"/>
+    <path d="M280 214h240c10 0 16 6 16 13s-6 11-16 11H280c-10 0-16-4-16-11s6-13 16-13Z"/>
+  </g>
+</svg>

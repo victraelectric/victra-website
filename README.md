@@ -20,7 +20,7 @@ It's four separate pages that share one header, footer, stylesheet and script:
 |---|---|
 | `site/index.html` | Home: hero (kitchen photo, email + call buttons), compact six-item services list linking to the Services page, full-width "Recent work" photo slideshow, call-to-action |
 | `site/services.html` | Service plates in two groups, small jobs first (`#repairs`, `#outlets`, `#lighting`, `#renos`), then bigger work under `#bigger` (`#panel`, `#service-upgrade`, `#generator`, `#heat-pump`, `#commercial`, `#ev-charger`). One Homes / Businesses filter covers both. Wording sources: `research/small-jobs-language.md` |
-| `site/about.html` | About Nathan, photo placeholder, reviews placeholder |
+| `site/about.html` | About Nathan, silhouette stand-in for the photo (`site/img/portrait-silhouette.svg`), reviews placeholder (hidden) |
 | `site/contact.html` | Phone, pre-filled email link, service area |
 
 Every page but Contact ends with a "Need a quote?" band. The nav marks the page you're on (`aria-current="page"`).
@@ -44,7 +44,7 @@ What's interactive:
 Copy rules agreed this session: anchor on service calls, repairs and renovations without ever calling them "small"; bigger jobs (panels, services) are listed but not pushed; email first, call second; no pricing, no hours; never say how many people work at Victra; licence number stays low-key (header + footer only); no copy that promotes the before/after photos. Wording research: `research/small-jobs-language.md`.
 
 Open items:
-- **Reviews.** The Google Business Profile is public but not yet verified; it has no reviews. Replace the About page "Reviews" placeholder with a plain link to the profile (need its Share link), and add a reviews widget once there are 3 to 5 reviews.
+- **Reviews.** The Google Business Profile is public but not yet verified; it has no reviews. The About page section is hidden for now (`hidden` attribute on the section in `site/about.html`). When there are reviews, replace the "Reviews" placeholder with a plain link to the profile (need its Share link), and add a reviews widget once there are 3 to 5 reviews.
 - **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. The vector mark now exists (`Logos/victra-mountain-mark.svg`, also `site/img/mountain-mark.svg`) and is already used as a faint horizon behind "How a job goes" on the Services page (`.sv-how::before` in site.css). Header enlargement and hero watermark not started.
 - **Mobile pass** (deliberately deferred; desktop first): the hero / quote-band email + call buttons stack on phones, and the header email button is wide on small screens.
 - **About page** still uses first person ("I run Victra Electric on my own"); the rest of the site now avoids saying it's one person. Decide whether About stays personal.
@@ -56,7 +56,7 @@ Contact page (2026-11-11): on desktop, "Email or call" shows a "What to include 
 
 ### Before going live
 
-- **Placeholders** still to fill: EV charger plate, photo of Nathan, Google reviews, service-area towns.
+- **Placeholders** still to fill: EV charger plate, service-area towns. A real photo of Nathan still has to replace the silhouette. Google reviews are hidden until real ones exist.
 - **Photo consent.** The commercial service room is recognisable, and its "after" photo (in the home page gallery) shows a street-number label on the disconnects. Get the owner's OK, or crop or blur the label.
 - The garage generator before/after pair is left out on purpose: the "before" shows a customer's street address on the old panel.
 

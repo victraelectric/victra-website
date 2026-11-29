@@ -180,7 +180,7 @@ p:last-child{ margin-bottom:0; }
   padding:var(--s5); color:var(--steel); font-size:15px;
 }
 .ph-box strong{ color:var(--ink); font-weight:600; }
-.portrait-ph{ aspect-ratio:4/3; margin-top:var(--s5); }
+.portrait{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; margin-top:var(--s5); border-radius:var(--r); }
 
 
 /* ---------- Reviews + area ---------- */
