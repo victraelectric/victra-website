@@ -1,4 +1,4 @@
-/* Service area outline for js/area-map.js.
+/* Service area outline, read by tools/build-area-map.js.
    Built 2026-11-11 from OpenStreetMap (via Nominatim): the Vancouver Island coastline,
    intersected with (a) everything south-east of a line from Mill Bay to the north-east
    corner of the District of Sooke (East Sooke included) and (b) the District of Sooke's

@@ -1,6 +1,6 @@
 # Victra Electric website
 
-Website for Victra Electric Ltd., an electrical contractor in Victoria, BC (owner Nathan Dressler, TSBC licence LIC-00215210).
+Website for Victra Electric Ltd., an electrical contractor in Victoria, BC (owner Nathan Dressler, TSBC licence LEL-00215210).
 
 ## Chosen design direction
 
@@ -14,18 +14,18 @@ The other five options stay in `design-options/` for reference.
 
 The working build of Option 06. It's a static site with no build step and no dependencies, so any static host (Netlify, Cloudflare Pages, GitHub Pages) can serve the `site/` folder as is.
 
-It's four separate pages that share one header, footer, stylesheet and script:
+It's four separate pages (plus `404.html`) that share one header, footer, stylesheet and script:
 
 | Page | What's on it |
 |---|---|
 | `site/index.html` | Home: hero (kitchen photo, email + call buttons), compact six-item services list linking to the Services page, full-width "Recent work" photo slideshow, call-to-action |
-| `site/services.html` | Service plates in two groups, small jobs first (`#repairs`, `#outlets`, `#lighting`, `#renos`), then bigger work under `#bigger` (`#panel`, `#service-upgrade`, `#generator`, `#heat-pump`, `#commercial`, `#ev-charger`). One Homes / Businesses filter covers both. Wording sources: `research/small-jobs-language.md` |
+| `site/services.html` | Service plates in two groups, small jobs first (`#repairs`, `#outlets`, `#lighting`, `#renos`), then bigger work under `#bigger` (`#panel`, `#service-upgrade`, `#generator`, `#heat-pump`, `#commercial`, `#ev-charger`). There's no Homes / Businesses filter on the page. Wording sources: `research/small-jobs-language.md` |
 | `site/about.html` | About Nathan, silhouette stand-in for the photo (`site/img/portrait-silhouette.svg`), reviews placeholder (hidden) |
 | `site/contact.html` | Phone, pre-filled email link, service area |
 
 Every page but Contact ends with a "Need a quote?" band. The nav marks the page you're on (`aria-current="page"`).
 
-**The header and footer are copied into each page** (there's no build step). If you change the nav, phone number or footer, change it in all four files.
+**The header and footer are copied into each page** (there's no build step). If you change the nav, phone number or footer, change it in all four pages and `404.html`.
 
 | File | What it does |
 |---|---|
@@ -34,31 +34,56 @@ Every page but Contact ends with a "Need a quote?" band. The nav marks the page 
 | `site/img/` | Web copies at 800 and 1600 px, metadata stripped. Rebuild with `tools/resize-photos.ps1` |
 
 What's interactive:
-- **Mobile menu** with the licence number in it
-- **Service filter** (All / Homes / Businesses)
+- **Mobile menu**
 - **Recent work gallery** (home): cross-fades every 5 s, dots to jump, pauses on hover; a blurred copy fills the frame behind portrait photos
-- **Quote**: email button (primary) and call button; the email opens the visitor's email app with name / phone / area / job fields filled in. The Work and Licence pages were removed 2026-10-25; the licence number lives in the header and footer, linked to the TSBC record.
+- **Quote**: email button (primary) and call button; the email opens the visitor's email app with name / phone / area / job fields filled in. The Work and Licence pages were removed 2026-10-25; the licence number lives in the footer, linked to the TSBC record.
 
 ### Where we left off (2026-10-25)
 
-Copy rules agreed this session: anchor on service calls, repairs and renovations without ever calling them "small"; bigger jobs (panels, services) are listed but not pushed; email first, call second; no pricing, no hours; never say how many people work at Victra; licence number stays low-key (header + footer only); no copy that promotes the before/after photos. Wording research: `research/small-jobs-language.md`.
+Copy rules agreed this session: anchor on service calls, repairs and renovations without ever calling them "small"; bigger jobs (panels, services) are listed but not pushed; email first, call second; no pricing, no hours; never say how many people work at Victra; licence number stays low-key (footer only since 2026-11-07); no copy that promotes the before/after photos. Wording research: `research/small-jobs-language.md`.
 
 Open items:
 - **Reviews.** The Google Business Profile is public but not yet verified; it has no reviews. The About page section is hidden for now (`hidden` attribute on the section in `site/about.html`). When there are reviews, replace the "Reviews" placeholder with a plain link to the profile (need its Share link), and add a reviews widget once there are 3 to 5 reviews.
 - **Logo prominence.** Proposed: enlarge the header logo (now ~82 px wide) to ~110 to 120 px, and add a large, faint mountain-and-water watermark behind the hero text. The vector mark now exists (`Logos/victra-mountain-mark.svg`, also `site/img/mountain-mark.svg`) and is already used as a faint horizon behind "How a job goes" on the Services page (`.sv-how::before` in site.css). Header enlargement and hero watermark not started.
-- **Mobile pass** (deliberately deferred; desktop first): the hero / quote-band email + call buttons stack on phones, and the header email button is wide on small screens.
+- **Phone layout pass** done 2026-11-28 in an emulator (320 to 430 px, 768 px, landscape), not on a real phone. Its rules are the last block in `site/css/site.css`.
 - **About page** still uses first person ("I run Victra Electric on my own"); the rest of the site now avoids saying it's one person. Decide whether About stays personal.
-- **Services page** rebuilt 2026-11-07 (text-first groups: Repairs + safety, Homes, Commercial; eight `svc2-*` photos in a side column; research in `research/services-research.md`). Confirm with Nathan: EV chargers (still flagged on the page), hot tubs, insurance letters, emergency lighting, three-phase work, and the town list in "How a job goes". Old `.svc`/`.plate` service CSS in site.css is now unused by this page.
-- **Unused images** from the deleted Work page are still in `site/img/` (ba-exterior-*, ba-*-before, log-* except log-meter-base, hero-panel). Keep for the gallery or delete.
-- **Website button** on the Google profile: make sure victraelectric.ca points somewhere sensible before the site launches.
+- **Services page** rebuilt 2026-11-07 (text-first groups: Repairs + safety, Homes, Commercial; eight `svc2-*` photos in a side column; research in `research/services-research.md`). All services and the town list were confirmed 2026-11-28 (EV chargers, hot tubs, insurance letters, emergency lighting, three-phase, thermal imaging, written walkthrough reports, BC Hydro arrangements). Old `.svc`/`.plate` service CSS in site.css is now unused by this page.
+- **Unused images** (28 files) were removed from `site/img/` on 2026-11-28. The originals are still in `site-photos/`.
+- **Website button** on the Google profile: point it at https://victraelectric.ca once the site is live.
 
 Contact page (2026-11-11): on desktop, "Email or call" shows a "What to include in your email" label with a four-item bullet list, and the Email/Call buttons and privacy note sit at the bottom of the column so they end level with the service area map (`.what*` rules in site.css). Phones keep the original one-paragraph intro. Mockups (`contact-mockups.html`, `contact-draft.html`) are in the parent folder; direction B ("How a job goes" under the buttons) and C (a work photo filling the gap) were the alternatives.
 
 ### Before going live
 
-- **Placeholders** still to fill: EV charger plate, service-area towns. A real photo of Nathan still has to replace the silhouette. Google reviews are hidden until real ones exist.
-- **Photo consent.** The commercial service room is recognisable, and its "after" photo (in the home page gallery) shows a street-number label on the disconnects. Get the owner's OK, or crop or blur the label.
+- A real photo of Nathan can replace the silhouette later. Google reviews stay hidden until real ones exist.
+- **Photos** were confirmed OK to use on 2026-11-28.
 - The garage generator before/after pair is left out on purpose: the "before" shows a customer's street address on the old panel.
+
+### Launch files and hosting
+
+The plan is Cloudflare Pages with `site/` as the publish folder and https://victraelectric.ca as the one address (redirect www to it). `404.html`, `robots.txt`, `sitemap.xml` and the icons are in `site/`. Page addresses in the canonical tags and sitemap have no `.html`, matching how Cloudflare Pages serves them.
+
+The Contact page map is a static SVG built from OpenStreetMap data (`node tools/build-area-map.js <coast.json>`; the query is at the top of that file). It replaced the live Leaflet/Esri map on 2026-11-28. Keep the OpenStreetMap credit.
+
+#### Next steps (as of 2026-11-28, nothing is published yet)
+
+The first launch is only to check the site on real devices, on the free `pages.dev` address.
+
+1. In Cloudflare: Workers & Pages, Create application, Pages, Connect to Git. Give it access to this repo only. Branch `main`, no framework, no build command, output folder `site`.
+2. On real phones, check:
+   - Email opens the mail app with the subject and body filled in, with correct line breaks (iPhone Mail and Gmail on Android). Call opens the dialer.
+   - The bottom bar clears the iPhone home indicator and Safari's toolbar, upright and sideways.
+   - With the menu open, the page behind it doesn't scroll.
+   - The slideshows behave on touch.
+3. On the published address, check the missing-page screen (also at phone width), page addresses without `.html`, and the tab icon. Link previews point at victraelectric.ca, so they only work once the domain is connected.
+4. Later, connect the domain. First save a copy of every DNS record, **including both MX records and the SPF record**, because email runs on this domain. Then switch nameservers, redirect www and `pages.dev` to https://victraelectric.ca, and test HTTPS and email in both directions. Test info@victraelectric.ca before relying on it (the licence registry lists nathan@).
+5. Set up DKIM (from the email provider's dashboard) and a DMARC record starting at `p=none`. Neither existed on 2026-11-28.
+6. Verify the Google Business Profile, add the website link and set up Search Console. Check that the domain auto-renews.
+
+#### Phone choices still open
+
+- Under 900 px the email address and phone number never show as text, only as buttons, so someone without a mail app can't copy the address.
+- The slideshows have dots but no swipe.
 
 ### Viewing locally
 
@@ -75,7 +100,7 @@ Then open http://localhost:8080/
 | Folder | Contents |
 |---|---|
 | `site/` | The working site (see above) |
-| `tools/` | `resize-photos.ps1` (builds `site/img/`), `serve.ps1` (local preview server) |
+| `tools/` | `resize-photos.ps1` (builds `site/img/`), `build-area-map.js` + `area-outline.js` (build the Contact page map), `serve.ps1` (local preview server) |
 | `research/` | Design research brief, verified business facts, photo review |
 | `site-photos/` | Web-ready copies of the job photos (resized, metadata and GPS removed), sorted into before / in-progress / after / pairs |
 | `design-options/` | Six homepage mockups plus a comparison page (`index.html`) and screenshots |
